@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+		Developer ID (direct distribution) — the app's only channel.
+
+		Deliberately EMPTY: no App Sandbox (ENABLE_APP_SANDBOX = NO in the
+		project too — that build setting injects the entitlement on its own).
+		Inside the sandbox the app can't do its one job. With the Accessibility
+		grant ON: AXIsProcessTrusted() says yes,
+		yet every AX call to another app fails (-25204), because the sandbox
+		denies `mach-lookup com.apple.axserver` (per-pid). The permission prompt
+		never shows either — it denies `com.apple.universalaccessAuthWarn`.
+		Apple's own rule is that sandboxed apps can't use the Accessibility API,
+		so this is not a missing entitlement waiting to be found. It is also why
+		the app isn't on the Mac App Store.
+
+		The Hardened Runtime stays on (ENABLE_HARDENED_RUNTIME) — notarization
+		requires it.
+
+		(Xcode's capability editor rewrites this file and strips comments, so
+		this may need restoring after a GUI change.)
+	-->
+</dict>
+</plist>

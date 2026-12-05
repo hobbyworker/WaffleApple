@@ -1,0 +1,41 @@
+// The app target's build settings, in one place for every project that builds the app
+// from these sources. Paths are relative to the project that uses this file; one kept
+// elsewhere sets WAFFLE_ROOT to the path back here, ending in a slash.
+
+WAFFLE_ROOT =
+
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor
+CODE_SIGN_ENTITLEMENTS = $(WAFFLE_ROOT)Waffle.entitlements
+CODE_SIGN_STYLE = Automatic
+COMBINE_HIDPI_IMAGES = YES
+DEAD_CODE_STRIPPING = YES
+ENABLE_APP_SANDBOX = NO
+ENABLE_HARDENED_RUNTIME = YES
+ENABLE_PREVIEWS = YES
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_FILE = $(WAFFLE_ROOT)Waffle-Info.plist
+INFOPLIST_KEY_CFBundleDisplayName = $(BRAND_NAME)
+INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.utilities
+INFOPLIST_KEY_LSUIElement = YES
+INFOPLIST_KEY_NSHumanReadableCopyright =
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/../Frameworks
+// The app has no App Intents, so the build skips the step that looks for them — which otherwise warns, on every
+// build, that it found no App Intents framework to look in. A target that adds an intent takes this line out.
+LM_SKIP_METADATA_EXTRACTION = YES
+MACOSX_DEPLOYMENT_TARGET = 14.0
+PRODUCT_BUNDLE_IDENTIFIER = $(BRAND_BUNDLE_ID)
+PRODUCT_MODULE_NAME = Waffle
+PRODUCT_NAME = $(BRAND_NAME)
+SDKROOT = macosx
+STRING_CATALOG_GENERATE_SYMBOLS = YES
+SWIFT_APPROACHABLE_CONCURRENCY = YES
+SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor
+SWIFT_EMIT_LOC_STRINGS = YES
+SWIFT_TREAT_WARNINGS_AS_ERRORS = YES
+SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES
+SWIFT_VERSION = 6.0
+
+// The release bumps these two.
+MARKETING_VERSION = 0.9.8
+CURRENT_PROJECT_VERSION = 3

@@ -1,0 +1,15 @@
+[
+  { "id": "A1", "kind": "limit", "rule": "design",
+    "where": ["Packages/WaffleKit/Sources/Domain", "Packages/WaffleKit/Sources/Presentation"],
+    "why": "CoreGraphics coordinate values: with Foundation alone CGRect has no memberwise initializer and is not Hashable" },
+  { "id": "A5", "kind": "limit", "rule": "design",
+    "where": ["Waffle/App/WaffleApp.swift"],
+    "why": "SwiftUI makes the app delegate with init(), so what it runs on arrives as a property set in App.init" },
+  { "id": "A6", "kind": "scoped", "rule": "design",
+    "where": ["Waffle/Views/Settings/PreferenceView.swift", "Waffle/Views/Settings/ShortcutsPreferencePane.swift"],
+    "why": "the screens show the shortcut library's own recorder, bound to the view model so it neither saves nor registers, let it refuse a combination with the reason the view model gives (its ValidationResult), leave macOS's own shortcuts to that check (its ConflictPolicy), and spell key caps with its Shortcut value" },
+  { "id": "A7", "kind": "scoped", "rule": "io.files",
+    "where": ["Waffle/Views/Settings/Licenses.swift"],
+    "lines": ["let files = licenseFiles().map { ($0.lastPathComponent, try? String(contentsOf: $0, encoding: .utf8)) }"],
+    "why": "the license texts are files in the app bundle, found with Bundle a few lines below; reading them is the screen's" }
+]

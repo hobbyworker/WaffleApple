@@ -1,0 +1,14 @@
+// Copy to Signing.xcconfig and fill in your own values.
+// Without that file the build stops at "Unable to open base configuration reference file".
+
+// Apple Developer team ID — Xcode ▸ Settings ▸ Accounts, or Membership on developer.apple.com.
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+
+// The app's name, and a bundle ID of your own (required).
+BRAND_NAME = Waffle
+BRAND_BUNDLE_ID =
+
+// Optional. Left empty, the build has no site links and no copyright line.
+// `//` starts a comment in this file, so write addresses as `https:/$()/example.com`.
+BRAND_SITE_URL =
+BRAND_COPYRIGHT =

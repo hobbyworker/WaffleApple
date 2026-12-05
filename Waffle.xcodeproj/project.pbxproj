@@ -1,0 +1,598 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 110;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D3CB30B530537A76000A1917 /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = D3CB30B430537A76000A1917 /* KeyboardShortcuts */; };
+		D3CB30E530537A76000A1917 /* Domain in Frameworks */ = {isa = PBXBuildFile; productRef = D3CB30E130537A76000A1917 /* Domain */; };
+		D3CB30E630537A76000A1917 /* DataLayer in Frameworks */ = {isa = PBXBuildFile; productRef = D3CB30E230537A76000A1917 /* DataLayer */; };
+		D3CB30E730537A76000A1917 /* Presentation in Frameworks */ = {isa = PBXBuildFile; productRef = D3CB30E330537A76000A1917 /* Presentation */; };
+		D3CB30E830537A76000A1917 /* Presentation in Frameworks */ = {isa = PBXBuildFile; productRef = D3CB30E430537A76000A1917 /* Presentation */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D3CB309030537A76000A1917 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D3CB307A30537A75000A1917 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D3CB308130537A75000A1917;
+			remoteInfo = Waffle;
+		};
+		D3CB309A30537A76000A1917 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D3CB307A30537A75000A1917 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D3CB308130537A75000A1917;
+			remoteInfo = Waffle;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		D3CB308230537A75000A1917 /* Waffle.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Waffle.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D3CB308F30537A76000A1917 /* WaffleTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WaffleTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D3CB309930537A76000A1917 /* WaffleUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WaffleUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D3CB30D030537A76000A1917 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		D3CB30D230537A76000A1917 /* Waffle.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Waffle.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		D3CB308430537A75000A1917 /* Waffle */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Waffle;
+			sourceTree = "<group>";
+		};
+		D3CB309230537A76000A1917 /* WaffleTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WaffleTests;
+			sourceTree = "<group>";
+		};
+		D3CB309C30537A76000A1917 /* WaffleUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WaffleUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D3CB307F30537A75000A1917 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				D3CB30B530537A76000A1917 /* KeyboardShortcuts in Frameworks */,
+				D3CB30E530537A76000A1917 /* Domain in Frameworks */,
+				D3CB30E630537A76000A1917 /* DataLayer in Frameworks */,
+				D3CB30E730537A76000A1917 /* Presentation in Frameworks */,
+			);
+		};
+		D3CB308C30537A76000A1917 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				D3CB30E830537A76000A1917 /* Presentation in Frameworks */,
+			);
+		};
+		D3CB309630537A76000A1917 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D3CB307930537A75000A1917 = {
+			isa = PBXGroup;
+			children = (
+				D3CB30D030537A76000A1917 /* Signing.xcconfig */,
+				D3CB30D230537A76000A1917 /* Waffle.xcconfig */,
+				D3CB308430537A75000A1917 /* Waffle */,
+				D3CB309230537A76000A1917 /* WaffleTests */,
+				D3CB309C30537A76000A1917 /* WaffleUITests */,
+				D3CB308330537A75000A1917 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D3CB308330537A75000A1917 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D3CB308230537A75000A1917 /* Waffle.app */,
+				D3CB308F30537A76000A1917 /* WaffleTests.xctest */,
+				D3CB309930537A76000A1917 /* WaffleUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D3CB308130537A75000A1917 /* Waffle */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D3CB30A130537A76000A1917 /* Build configuration list for PBXNativeTarget "Waffle" */;
+			buildPhases = (
+				D3CB307E30537A75000A1917 /* Sources */,
+				D3CB307F30537A75000A1917 /* Frameworks */,
+				D3CB308030537A75000A1917 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				D3CB308430537A75000A1917 /* Waffle */,
+			);
+			name = Waffle;
+			packageProductDependencies = (
+				D3CB30B430537A76000A1917 /* KeyboardShortcuts */,
+				D3CB30E130537A76000A1917 /* Domain */,
+				D3CB30E230537A76000A1917 /* DataLayer */,
+				D3CB30E330537A76000A1917 /* Presentation */,
+			);
+			productName = Waffle;
+			productReference = D3CB308230537A75000A1917 /* Waffle.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D3CB308E30537A76000A1917 /* WaffleTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D3CB30A430537A76000A1917 /* Build configuration list for PBXNativeTarget "WaffleTests" */;
+			buildPhases = (
+				D3CB308B30537A76000A1917 /* Sources */,
+				D3CB308C30537A76000A1917 /* Frameworks */,
+				D3CB308D30537A76000A1917 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D3CB309130537A76000A1917 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D3CB309230537A76000A1917 /* WaffleTests */,
+			);
+			name = WaffleTests;
+			packageProductDependencies = (
+				D3CB30E430537A76000A1917 /* Presentation */,
+			);
+			productName = WaffleTests;
+			productReference = D3CB308F30537A76000A1917 /* WaffleTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D3CB309830537A76000A1917 /* WaffleUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D3CB30A730537A76000A1917 /* Build configuration list for PBXNativeTarget "WaffleUITests" */;
+			buildPhases = (
+				D3CB309530537A76000A1917 /* Sources */,
+				D3CB309630537A76000A1917 /* Frameworks */,
+				D3CB309730537A76000A1917 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D3CB309B30537A76000A1917 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D3CB309C30537A76000A1917 /* WaffleUITests */,
+			);
+			name = WaffleUITests;
+			productName = WaffleUITests;
+			productReference = D3CB309930537A76000A1917 /* WaffleUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D3CB307A30537A75000A1917 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					D3CB308130537A75000A1917 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					D3CB308E30537A76000A1917 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = D3CB308130537A75000A1917;
+					};
+					D3CB309830537A76000A1917 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = D3CB308130537A75000A1917;
+					};
+				};
+			};
+			buildConfigurationList = D3CB307D30537A75000A1917 /* Build configuration list for PBXProject "Waffle" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				ko,
+			);
+			mainGroup = D3CB307930537A75000A1917;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D3CB30B330537A76000A1917 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
+				D3CB30E030537A76000A1917 /* XCLocalSwiftPackageReference "Packages/WaffleKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D3CB308330537A75000A1917 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D3CB308130537A75000A1917 /* Waffle */,
+				D3CB308E30537A76000A1917 /* WaffleTests */,
+				D3CB309830537A76000A1917 /* WaffleUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D3CB308030537A75000A1917 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		D3CB308D30537A76000A1917 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		D3CB309730537A76000A1917 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D3CB307E30537A75000A1917 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		D3CB308B30537A76000A1917 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		D3CB309530537A76000A1917 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D3CB309130537A76000A1917 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D3CB308130537A75000A1917 /* Waffle */;
+			targetProxy = D3CB309030537A76000A1917 /* PBXContainerItemProxy */;
+		};
+		D3CB309B30537A76000A1917 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D3CB308130537A75000A1917 /* Waffle */;
+			targetProxy = D3CB309A30537A76000A1917 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		D3CB309F30537A76000A1917 /* Debug configuration for PBXProject "Waffle" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D3CB30D030537A76000A1917 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		D3CB30A030537A76000A1917 /* Release configuration for PBXProject "Waffle" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D3CB30D030537A76000A1917 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		D3CB30A230537A76000A1917 /* Debug configuration for PBXNativeTarget "Waffle" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D3CB30D230537A76000A1917 /* Waffle.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		D3CB30A330537A76000A1917 /* Release configuration for PBXNativeTarget "Waffle" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D3CB30D230537A76000A1917 /* Waffle.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		D3CB30A530537A76000A1917 /* Debug configuration for PBXNativeTarget "WaffleTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LM_SKIP_METADATA_EXTRACTION = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BRAND_BUNDLE_ID).tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/$(BRAND_NAME).app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/$(BRAND_NAME)";
+			};
+			name = Debug;
+		};
+		D3CB30A630537A76000A1917 /* Release configuration for PBXNativeTarget "WaffleTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LM_SKIP_METADATA_EXTRACTION = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BRAND_BUNDLE_ID).tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/$(BRAND_NAME).app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/$(BRAND_NAME)";
+			};
+			name = Release;
+		};
+		D3CB30A830537A76000A1917 /* Debug configuration for PBXNativeTarget "WaffleUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LM_SKIP_METADATA_EXTRACTION = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BRAND_BUNDLE_ID).uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TEST_TARGET_NAME = Waffle;
+			};
+			name = Debug;
+		};
+		D3CB30A930537A76000A1917 /* Release configuration for PBXNativeTarget "WaffleUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LM_SKIP_METADATA_EXTRACTION = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BRAND_BUNDLE_ID).uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TEST_TARGET_NAME = Waffle;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D3CB307D30537A75000A1917 /* Build configuration list for PBXProject "Waffle" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D3CB309F30537A76000A1917 /* Debug configuration for PBXProject "Waffle" */,
+				D3CB30A030537A76000A1917 /* Release configuration for PBXProject "Waffle" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		D3CB30A130537A76000A1917 /* Build configuration list for PBXNativeTarget "Waffle" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D3CB30A230537A76000A1917 /* Debug configuration for PBXNativeTarget "Waffle" */,
+				D3CB30A330537A76000A1917 /* Release configuration for PBXNativeTarget "Waffle" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		D3CB30A430537A76000A1917 /* Build configuration list for PBXNativeTarget "WaffleTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D3CB30A530537A76000A1917 /* Debug configuration for PBXNativeTarget "WaffleTests" */,
+				D3CB30A630537A76000A1917 /* Release configuration for PBXNativeTarget "WaffleTests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		D3CB30A730537A76000A1917 /* Build configuration list for PBXNativeTarget "WaffleUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D3CB30A830537A76000A1917 /* Debug configuration for PBXNativeTarget "WaffleUITests" */,
+				D3CB30A930537A76000A1917 /* Release configuration for PBXNativeTarget "WaffleUITests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		D3CB30E030537A76000A1917 /* XCLocalSwiftPackageReference "Packages/WaffleKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/WaffleKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D3CB30B330537A76000A1917 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/KeyboardShortcuts";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.1.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D3CB30B430537A76000A1917 /* KeyboardShortcuts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D3CB30B330537A76000A1917 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */;
+			productName = KeyboardShortcuts;
+		};
+		D3CB30E130537A76000A1917 /* Domain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D3CB30E030537A76000A1917 /* XCLocalSwiftPackageReference "Packages/WaffleKit" */;
+			productName = Domain;
+		};
+		D3CB30E230537A76000A1917 /* DataLayer */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D3CB30E030537A76000A1917 /* XCLocalSwiftPackageReference "Packages/WaffleKit" */;
+			productName = DataLayer;
+		};
+		D3CB30E330537A76000A1917 /* Presentation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D3CB30E030537A76000A1917 /* XCLocalSwiftPackageReference "Packages/WaffleKit" */;
+			productName = Presentation;
+		};
+		D3CB30E430537A76000A1917 /* Presentation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D3CB30E030537A76000A1917 /* XCLocalSwiftPackageReference "Packages/WaffleKit" */;
+			productName = Presentation;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D3CB307A30537A75000A1917 /* Project object */;
+	validationLevel = 1;
+}

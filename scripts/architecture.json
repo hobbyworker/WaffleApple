@@ -1,0 +1,22 @@
+{
+  "kit": "Packages/WaffleKit/Sources",
+  "app": "Waffle",
+  "modules": { "domain": "Domain", "data": "DataLayer", "presentation": "Presentation" },
+  "ports": "Repositories",
+  "compositionRoot": "App/CompositionRoot.swift",
+  "main": "App/WaffleApp.swift",
+  "screens": "Views",
+  "shell": "App",
+  "adapters": [],
+  "extraImports": {
+    "domain": [
+      { "module": "CoreGraphics", "exception": "A1", "names": "\\bCG[A-Z]\\w*", "only": "CG(Float|Point|Size|Rect)" }
+    ],
+    "presentation": [
+      { "module": "CoreGraphics", "exception": "A1", "names": "\\bCG[A-Z]\\w*", "only": "CG(Float|Point|Size|Rect)" }
+    ],
+    "screens": [
+      { "module": "KeyboardShortcuts", "exception": "A6", "names": "\\bKeyboardShortcuts\\.\\w+", "only": "KeyboardShortcuts\\.(Recorder|Shortcut|ValidationResult|ConflictPolicy)" }
+    ]
+  }
+}

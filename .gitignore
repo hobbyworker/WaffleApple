@@ -1,0 +1,33 @@
+.DS_Store
+
+# --- 로컬 서명 설정 ---
+# 팀 ID · 번들 ID 는 각자의 것이다. Signing.xcconfig.example 을 복사해 쓴다.
+# (.example 은 이 규칙에 걸리지 않으므로 저장소에 남는다)
+Signing.xcconfig
+
+# --- Xcode ---
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad/
+*.moved-aside
+build/
+DerivedData/
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.profraw
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xccheckout
+*.xcscmblueprint
+
+# --- 검사 스크립트(scripts/) 의 파이썬 바이트코드 ---
+__pycache__/
+
+# --- Swift Package Manager ---
+# Package.resolved 는 커밋한다 (버전 고정). 빌드 캐시만 무시한다.
+.build/
+.swiftpm/

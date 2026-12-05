@@ -1,0 +1,416 @@
+{
+  "version": 7,
+  "about": "What each layer of an Apple client may import and may not call. The canonical copy lives in ArchitectureGuide/rules/apple.json; each app keeps an identical copy at scripts/architecture-rules.json.",
+  "imports": {
+    "domain": [
+      "Foundation"
+    ],
+    "presentation": [
+      "<domain>",
+      "Foundation",
+      "Observation"
+    ],
+    "screens": [
+      "<presentation>",
+      "SwiftUI",
+      "AppKit",
+      "UIKit",
+      "Foundation",
+      "Observation",
+      "UniformTypeIdentifiers",
+      "UserNotifications",
+      "PDFKit",
+      "CoreImage",
+      "QuartzCore",
+      "os"
+    ]
+  },
+  "deniedImports": {
+    "data": [
+      "<presentation>",
+      "SwiftUI"
+    ]
+  },
+  "editions": {
+    "about": "The public tree is one app with no edition: no file of it (its prose aside) names an edition's library, the switch between editions or the settings of an edition's updater. What only one edition has, the distribution side keeps whole.",
+    "public": [
+      "Sparkle",
+      "StoreKit",
+      "APP_STORE",
+      "SUFeedURL",
+      "SUPublicEDKey",
+      "SUEnableAutomaticChecks",
+      "SUPublicDSAKey",
+      "SUPublicDSAKeyFile",
+      "SUScheduledCheckInterval",
+      "SUScheduledImpatientCheckInterval",
+      "SUAllowsAutomaticUpdates",
+      "SUAutomaticallyUpdate",
+      "SUShowReleaseNotes",
+      "SUDefaultsDomain",
+      "SUEnableSystemProfiling",
+      "SUSendProfileInfo",
+      "SUEnableInstallerLauncherService",
+      "SUEnableDownloaderService",
+      "SUEnableInstallerConnectionService",
+      "SUEnableInstallerStatusService",
+      "SUEnableJavaScript",
+      "SUVerifyUpdateBeforeExtraction",
+      "SURequireSignedFeed",
+      "SUSignedFeedFailureExpirationInterval",
+      "SUAllowedURLSchemes",
+      "SUPromptUserOnFirstLaunch",
+      "SUHasLaunchedBefore",
+      "SULastCheckTime",
+      "SULastProfileSubmissionDate",
+      "SUSkippedVersion",
+      "SUSkippedMajorVersion",
+      "SUSkippedMajorSubreleaseVersion",
+      "SUUpdateGroupIdentifier",
+      "SUBundlePath",
+      "SURelaunchHostBundle"
+    ],
+    "files": [
+      ".storekit"
+    ],
+    "libraries": [
+      "Sparkle",
+      "StoreKit"
+    ]
+  },
+  "rules": [
+    {
+      "id": "io.files",
+      "layers": [
+        "domain",
+        "presentation",
+        "screens",
+        "shell"
+      ],
+      "pattern": "\\bFileManager\\b|\\bFileHandle\\b|\\bData\\(contentsOf|\\bString\\(contentsOf|\\bNS(?:Data|String|Array|Dictionary)\\(contentsOf|\\.write\\(to(?:File)?\\b|\\bNSHomeDirectory\\b|\\bNSTemporaryDirectory\\b|\\b(?:InputStream|OutputStream)\\((?:url|fileAtPath|toFileAtPath)|(?<![\\w.])(?:fopen|unlink|opendir|mkdir|rmdir|readlink|symlink|lstat|mkstemp|mkdtemp|getcwd|chdir|realpath|copyfile|removefile|clonefile|renamex_np|renameat|openat)\\(|\\bNSImage\\(contentsOf(?:File)?\\b|\\bNSImage\\(byReferencing\\w*|\\bFileWrapper\\(url|\\bPDFDocument\\(url|\\bNS(?:Mutable)?AttributedString\\((?:url|path):",
+      "message": "file I/O — a port's job, implemented in the data layer (reading a bundle resource is a screen's: say Bundle inside the call that reads)",
+      "unless": "\\bBundle\\."
+    },
+    {
+      "id": "io.settings",
+      "layers": [
+        "domain",
+        "presentation",
+        "screens",
+        "shell"
+      ],
+      "pattern": "\\bUserDefaults\\b|\\bCFPreferences\\w+|\\bNSUbiquitousKeyValueStore\\b|\\bNSUserDefaultsController\\b",
+      "message": "settings storage — a port's job; a screen keeps view-only state with @AppStorage or @SceneStorage",
+      "holds": "UserDefaults|NSUserDefaultsController|NSUbiquitousKeyValueStore"
+    },
+    {
+      "id": "io.metadata",
+      "layers": [
+        "domain",
+        "presentation",
+        "screens"
+      ],
+      "pattern": "\\.resourceValues\\(",
+      "message": "file metadata — a port's job"
+    },
+    {
+      "id": "io.sandbox",
+      "layers": [
+        "domain",
+        "presentation",
+        "screens",
+        "shell"
+      ],
+      "pattern": "AccessingSecurityScopedResource|\\bbookmarkData\\(|resolvingBookmarkData",
+      "message": "sandbox access — a port's job"
+    },
+    {
+      "id": "io.network",
+      "layers": [
+        "domain",
+        "presentation",
+        "screens",
+        "shell"
+      ],
+      "pattern": "\\bURLSession\\b|\\bNWConnection\\b|\\bNWListener\\b|\\bNWPathMonitor\\b|\\bNWBrowser\\b|\\bCFSocket\\w*|\\bCFStream\\w*",
+      "message": "the network — a port's job"
+    },
+    {
+      "id": "os.process",
+      "layers": [
+        "domain",
+        "presentation"
+      ],
+      "pattern": "\\bProcessInfo\\b|\\bBundle\\.(main|module)\\b|\\bNotificationCenter\\b|\\bDistributedNotificationCenter\\b|\\bHost\\.current\\b|\\bProcess\\(|\\bNSWorkspace\\b|(?<![\\w.])(?:getenv|setenv)\\(|\\bCommandLine\\.(?:arguments|argc|unsafeArgv)\\b",
+      "message": "the host process and the system — the data layer's, or handed in by the composition root"
+    },
+    {
+      "id": "os.app-facts",
+      "layers": [
+        "screens"
+      ],
+      "pattern": "\\bProcessInfo\\b|\\binfoDictionary\\b|forInfoDictionaryKey|\\bBundle\\.main\\.(?:bundleIdentifier|bundleURL|bundlePath|executableURL|executablePath|appStoreReceiptURL)\\b|(?<![\\w.])getenv\\(|\\bCommandLine\\.(?:arguments|argc|unsafeArgv)\\b",
+      "message": "the app's facts (name, version, links, launch arguments) — read once by the composition root and handed over as a value"
+    },
+    {
+      "id": "os.workspace",
+      "layers": [
+        "screens",
+        "shell"
+      ],
+      "pattern": "\\bNSWorkspace\\b(?!\\.shared\\.accessibilityDisplay\\w)|\\bLSOpen\\w+|\\bNSRunningApplication\\b(?!\\.current\\b)",
+      "message": "the workspace (opening, revealing or moving files, finding and watching apps) — a port's job; only its accessibility display settings, and this app's own running instance, are a screen's (a link opens through the UI framework's openURL)"
+    },
+    {
+      "id": "os.pasteboard",
+      "layers": [
+        "screens",
+        "shell"
+      ],
+      "pattern": "\\bNSPasteboard\\b|\\bUIPasteboard\\b",
+      "message": "the clipboard — a port's job",
+      "holds": "NSPasteboard|UIPasteboard"
+    },
+    {
+      "id": "os.services",
+      "layers": [
+        "screens",
+        "shell"
+      ],
+      "pattern": "\\bSMAppService\\b|\\bsetActivationPolicy\\b|\\b\\w*[Pp]ersistentDomain\\b|\\bAppleLanguages\\b|\\bAppleTextDirection\\b",
+      "message": "a system service (login item, Dock, language, relaunch) — a port's job"
+    },
+    {
+      "id": "os.notifications",
+      "layers": [
+        "screens",
+        "shell"
+      ],
+      "pattern": "\\bUNUserNotificationCenter\\b",
+      "message": "user notifications — one screen-side adapter that implements a protocol the presentation declares"
+    },
+    {
+      "id": "os.spawn",
+      "layers": [
+        "screens",
+        "shell"
+      ],
+      "pattern": "\\bProcess\\(\\s*\\)|\\bProcess\\.run\\b|\\blaunchedProcess\\b|\\bposix_spawn\\w*|\\bNSAppleScript\\b|\\bNSUserAppleScriptTask\\b",
+      "message": "starting another program or script — a port's job, implemented in the data layer"
+    },
+    {
+      "id": "format.codec",
+      "layers": [
+        "domain",
+        "presentation"
+      ],
+      "pattern": "\\b(PropertyListSerialization|PropertyListEncoder|PropertyListDecoder|JSONEncoder|JSONDecoder|JSONSerialization|Codable|Encodable|Decodable|NSKeyedArchiver|NSKeyedUnarchiver|NSSecureCoding|NSCoding)\\b",
+      "message": "a storage or wire format — a codec in the data layer"
+    },
+    {
+      "id": "hidden.clock",
+      "layers": [
+        "domain",
+        "presentation",
+        "screens",
+        "shell"
+      ],
+      "pattern": "\\bDate\\(\\s*\\)|\\bDate\\.now\\b|\\bDate\\.init\\b(?!\\s*\\()|\\bDate\\(timeIntervalSinceNow:|(?<![\\w)\\]?!.])\\.now\\b|\\b(?:ContinuousClock|SuspendingClock)\\b|\\bDispatchTime\\.now\\b|\\bCFAbsoluteTimeGetCurrent\\b|\\bNSDate\\(\\s*\\)|\\bNSDate\\.now\\b|\\bmach_(?:absolute|continuous)_time\\b|\\bclock_gettime\\w*|\\bgettimeofday\\b|(?<![\\w.])time\\(\\s*nil\\s*\\)|\\b(?:NS)?Date\\.timeIntervalSinceReferenceDate\\b|\\bCACurrentMediaTime\\b|\\bDispatchWallTime\\.now\\b|\\.timeIntervalSinceNow\\b|\\.relative\\(\\s*(?:presentation|unitsStyle):|\\bRelativeFormatStyle\\b|\\blocalizedString\\(for:(?![^\\n]*\\brelativeTo:)",
+      "message": "the clock — handed in by the composition root (a screen gets the time from its view model)"
+    },
+    {
+      "id": "hidden.locale",
+      "layers": [
+        "domain",
+        "presentation"
+      ],
+      "pattern": "\\b(?:Locale|TimeZone|Calendar|NSLocale|NSTimeZone|NSCalendar)\\.(?:current|autoupdatingCurrent|system|local|default|preferredLanguages)\\b|(?<![\\w)\\]?!.])\\.(?:current|autoupdatingCurrent)\\b|\\blocalized(?:Standard(?:Compare|Contains|Range)|Compare|CaseInsensitive(?:Compare|Contains)|Lowercase|Uppercase|Capitalized)\\b|\\.formatted\\(\\s*(?:\\)|\\.)|\\b(?:Date|Number|DateComponents|DateInterval|RelativeDateTime|List|Measurement|ByteCount|PersonNameComponents)Formatter\\(|\\.formatted\\(\\s*(?:date|time):|\\bCFLocaleCopy\\w+|\\bCFTimeZoneCopy\\w+|\\bFormatStyle\\(\\s*\\)|\\bFormatStyle\\((?![^\\n]*\\blocale:)[^\\n]*\\)",
+      "message": "the user's language, time zone or calendar — handed in by the composition root (a format given all three is fine: style.format(value) or .formatted(style))"
+    },
+    {
+      "id": "hidden.random",
+      "layers": [
+        "domain",
+        "presentation"
+      ],
+      "pattern": "\\bSystemRandomNumberGenerator\\b|\\.(?:random|randomElement|shuffled|shuffle)\\((?![^\\n]*\\busing:)|\\barc4random\\w*|\\bdrand48\\b|\\bSecRandomCopyBytes\\b|(?<![\\w.])(?:random|rand)\\(\\s*\\)",
+      "message": "chance — a random source handed in by the composition root"
+    },
+    {
+      "id": "hidden.identity",
+      "layers": [
+        "domain",
+        "presentation"
+      ],
+      "pattern": "\\bUUID\\(\\s*\\)|\\bNSUUID\\(\\s*\\)|\\bUUID\\.init\\b(?!\\s*\\()|\\bCFUUIDCreate\\w*",
+      "message": "a new identity — an id source handed in by the composition root (a default argument that makes one hides it)"
+    },
+    {
+      "id": "hidden.waiting",
+      "layers": [
+        "domain",
+        "presentation",
+        "shell"
+      ],
+      "pattern": "\\bTimer\\b|\\bTask\\.sleep\\b|\\.asyncAfter\\(|\\bDispatchSourceTimer\\b|\\bThread\\.sleep\\b|(?<![\\w.])(?:usleep|nanosleep)\\(|\\.run\\(until:|\\.run\\(mode:|(?<![\\w.])sleep\\(\\s*\\d+\\s*\\)|\\bafterDelay:",
+      "message": "time passing — a scheduler port, or a wait handed in by the composition root"
+    },
+    {
+      "id": "words.user",
+      "layers": [
+        "domain",
+        "presentation",
+        "data",
+        "adapters",
+        "shell"
+      ],
+      "pattern": "\\b(?:Attributed)?String\\(localized|\\bLocalizedStringKey\\b|\\bLocalizedStringResource\\b|\\bNSLocalizedString\\b|\\.localizedDescription\\b|\\bNSLocalizedDescriptionKey\\b|\\bstrerror\\b|\\bLocalizedError\\b|\\berrorDescription\\b|\\bNSLocalized(?:FailureReason|RecoverySuggestion)ErrorKey\\b|\\blocalizedFailureReason\\b|\\blocalizedRecoverySuggestion\\b|\\bNSAlert\\(error:|\\.presentError\\(",
+      "message": "words for the user — the screens'; the inner layers hand over a value the screen turns into words, the data layer writes no sentence, and the shell says words only where the framework takes a sentence from it"
+    },
+    {
+      "id": "words.user",
+      "layers": [
+        "shell"
+      ],
+      "pattern": "\\bIntentDescription\\(|@Parameter\\(\\s*title:|\\bSummary\\(|\\bshortTitle:|\\bphrases:|\\bDisplayRepresentation\\(",
+      "message": "words for the user in the shell — only where the framework takes a sentence from it (an App Intent's title, description, parameter, summary, phrases), and each such line is registered (scoped)"
+    },
+    {
+      "id": "words.system",
+      "layers": [
+        "screens"
+      ],
+      "pattern": "\\.localizedDescription\\b|\\bNSAlert\\(error:|\\.presentError\\(|\\blocalizedFailureReason\\b|\\blocalizedRecoverySuggestion\\b|\\bString\\(describing:\\s*(?:error|failure)\\b",
+      "message": "the system's sentence for an error — a failure reaches the screen as a reason value, and what the system said only as the text that value carries"
+    },
+    {
+      "id": "shell.views",
+      "layers": [
+        "shell"
+      ],
+      "pattern": "\\b(?:Text|Label|Button|Toggle|Image|Section|Picker|Menu|Link)\\s*\\(|\\b(?:Window|WindowGroup|MenuBarExtra|UtilityWindow|DocumentGroup)\\(\\s+,|\\bNSMenu(?:Item)?\\(\\s*title:|\\.messageText\\b|\\.informativeText\\b|\\.addButton\\(\\s*withTitle:",
+      "message": "the shell draws nothing — a scene, a command, a menu, an alert or a view with words is a screen's type (Views/), and the app's body only puts them together"
+    },
+    {
+      "id": "data.place",
+      "layers": [
+        "data",
+        "adapters"
+      ],
+      "pattern": "(?:^|[(,])[ \\t]*(?:(?!(?:let|var|case|default)\\b)\\w+[ \\t]+)?(?!(?:let|var|case|default)\\b)\\w+[ \\t]*:[ \\t]*(?:(?:UserDefaults|NSPasteboard(?:\\.Name)?|NSUbiquitousKeyValueStore)[ \\t]*[?!]?[ \\t]*(?<![<>!=])=(?!=)|[^=\\n(){}]*?(?<![<>!=])=(?!=)[ \\t]*(?:(?:UserDefaults|NSPasteboard)\\.\\w+|FileManager\\.default\\.\\w+|URL\\.(?:temporaryDirectory|homeDirectory|applicationSupportDirectory|cachesDirectory|documentsDirectory|libraryDirectory|desktopDirectory|downloadsDirectory)\\b|\\.(?:temporaryDirectory|homeDirectory|applicationSupportDirectory|cachesDirectory|documentsDirectory|libraryDirectory)\\b|NS(?:Temporary|Home)Directory\\(|(?=[ \\t]*[,)]|[ \\t]*$)))",
+      "message": "a place to keep things as a parameter's default in the data layer (a settings domain, a pasteboard, a folder, a keychain service or any name written in) — the composition root picks every place, a test's run too; with a default, a run that picks none uses the developer's own"
+    },
+    {
+      "id": "decision.ordering",
+      "layers": [
+        "data",
+        "adapters",
+        "screens",
+        "shell"
+      ],
+      "pattern": "\\blocalized(?:Standard(?:Compare|Contains|Range)|Compare|CaseInsensitive(?:Compare|Contains))\\b|\\.sorted\\(using:\\s*\\.localized|\\.localizedStandard\\b|comparator:\\s*\\.localized|\\bStandardComparator\\(\\s*\\.localized|\\.compare\\([^)\\n]*\\blocale:",
+      "message": "ordering or matching text by the user's language decides what shows and in what order — the domain's or the presentation's, with the locale handed in"
+    },
+    {
+      "id": "di.singleton",
+      "layers": [
+        "domain",
+        "presentation",
+        "data",
+        "adapters",
+        "screens",
+        "shell",
+        "root"
+      ],
+      "pattern": "\\bstatic\\s+(?:let|var)\\s+shared\\b",
+      "message": "a shared instance — dependencies are handed over by the composition root"
+    },
+    {
+      "id": "di.lookup",
+      "layers": [
+        "screens",
+        "shell",
+        "root"
+      ],
+      "pattern": "\\bNSClassFromString\\b|\\bNSProtocolFromString\\b|\\bclassNamed\\(|\\bobjc_getClass\\b|\\bobjc_lookUpClass\\b|\\bNSSelectorFromString\\b",
+      "message": "a lookup by name — what goes in is decided when the app is compiled"
+    },
+    {
+      "id": "state.global",
+      "layers": [
+        "domain",
+        "presentation",
+        "data",
+        "adapters",
+        "screens",
+        "shell",
+        "root"
+      ],
+      "pattern": "\\bstatic\\s+var\\s+\\w+[^{\\n]*(?:=|$)|\\bnonisolated\\(unsafe\\)|^(?:@\\w+(?:\\([^)\\n]*\\))?[ \\t]+)*(?:(?:private|fileprivate|internal|public|package)[ \\t]+)*var[ \\t]+\\w+[^{\\n]*(?:=|$)",
+      "message": "state the whole process shares — an instance holds it, made and handed over by the composition root"
+    },
+    {
+      "id": "root.loops",
+      "layers": [
+        "root"
+      ],
+      "pattern": "(?<![.\\w])for\\s+(?!:)[^\\n]*\\bin\\b|(?<![.\\w])while\\s+(?!:)|(?<![.\\w])repeat\\s*\\{|\\.forEach\\s*[({]|\\.(?:compactMap|filter|reduce)\\s*[({]|\\.(?:first|last|firstIndex|lastIndex)\\(\\s*where:|\\.contains\\s*\\(|\\.(?:first|last|contains|firstIndex|lastIndex|min|max|sorted|allSatisfy)\\s*\\{|\\.allSatisfy\\s*\\(|\\.sorted\\s*\\(|\\.(?:min|max)\\(\\s*by:|(?<![\\w.])zip\\(|\\bDictionary\\(\\s*(?:grouping|uniqueKeysWithValues):",
+      "message": "a loop in the composition root — it only wires; what happens over a list or over time belongs to a layer (a debug build's tools too)"
+    }
+  ],
+  "computed": {
+    "imports.allowed": "a file's imports stay within its layer's list; the app's architecture.json adds a module only for the files its exception names (where)",
+    "imports.narrowed": "a module let into a layer by an exception is used only for the names that exception gives",
+    "imports.denied": "the data layer imports neither the presentation nor a UI framework that draws",
+    "imports.root-only": "only the composition root imports the domain, the data layer and the adapter modules",
+    "imports.app-banned": "no app file imports a library that belongs behind an adapter module",
+    "imports.edition-only": "an edition's library is imported by the data layer of a feature the distribution side keeps whole, and nowhere else",
+    "imports.feature": "a feature on the distribution side knows none of the public app's modules, and the app's screens take it by its face alone — its inner modules are its own",
+    "ports.by-name": "the presentation calls use cases; it names no port (a protocol declared in the ports folder, or an alias of one)",
+    "ports.place": "a protocol the data layer implements is declared in the ports folder",
+    "screens.shell-types": "a screen uses no type declared in the app shell — it is handed what it needs",
+    "di.locator": "only the app's main entry asks the composition root, and once; nothing else calls it",
+    "layout.app-files": "an app source file is a screen, part of the shell, or the composition root",
+    "layout.brand-files": "a source on the distribution side is in a place its architecture.json names: a screens folder, or a layer of a feature it keeps whole",
+    "tests.own-layer": "a test target looks inside the one layer it tests (@testable import of that module only); other layers it sees as the app does",
+    "ports.failure": "the domain says what it throws — throws(<a domain error>), a port and a use case alike; a bare throws or an Error value lets any error object across, or erases the type a port kept",
+    "state.global": "a static or file-level constant holds no class or actor instance and no mutable store (the app's classes and actors, and the SDK's that keep state: mutableTypes) — hand the instance over",
+    "exceptions.form": "an exception names the lines it excuses (lines: the source lines as written, one listing for each such line in a file); a pattern (only) frees whatever else is on a line",
+    "editions.public": "the public tree has no edition — the distribution side keeps it whole",
+    "ports.exposed": "a use case does not hand out the port it holds (a public property or return of a port's type) — the presentation would hold the port without naming it"
+  },
+  "mutableTypes": [
+    "NSCache",
+    "NSMapTable",
+    "NSHashTable",
+    "NSCountedSet",
+    "NSPointerArray",
+    "NSLock",
+    "NSRecursiveLock",
+    "NSCondition",
+    "NSConditionLock",
+    "Mutex",
+    "OSAllocatedUnfairLock",
+    "Atomic",
+    "ManagedAtomic",
+    "\\w*Formatter",
+    "DispatchQueue",
+    "OperationQueue",
+    "NSImage",
+    "UIImage",
+    "JSONEncoder",
+    "JSONDecoder",
+    "PropertyListEncoder",
+    "PropertyListDecoder",
+    "PassthroughSubject",
+    "CurrentValueSubject",
+    "URLSession",
+    "UserDefaults",
+    "FileManager",
+    "NotificationCenter",
+    "ProcessInfo",
+    "URLCache",
+    "HTTPCookieStorage",
+    "CIContext"
+  ]
+}
