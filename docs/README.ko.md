@@ -9,6 +9,8 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
+<p align="center"><a href="https://waffle.hobbyworker.me/ko/">웹사이트</a> · <a href="https://hobbyworker.me/ko/projects/waffle/">블로그</a> · <a href="mailto:support@hobbyworker.me">문의</a></p>
+
 <p align="center"><a href="../README.md">English</a> · <b>한국어</b> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 와플은 격자로 창을 정리하는 macOS 메뉴바 앱입니다. 단축키로 격자를 띄우고 칸을 고르면
@@ -33,6 +35,19 @@
 - **불투명도** — 격자와 그 바깥을 따로 정합니다
 - **설정 내보내기 · 가져오기 · 초기화** (배치 목록과 단축키 포함)
 - 메뉴바 앱, 로그인 시 자동 실행, Dock 아이콘 선택, 라이트·다크, 21개 언어
+
+## macOS와 Windows
+
+와플은 macOS와 Windows에서 돌아갑니다. 같은 기능을 각 운영체제에 맞게 따로 만들었습니다.
+
+| 저장소 | GitHub |
+|---|---|
+| **WaffleApple**<br><img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-0A84FF?logo=apple&logoColor=white"> <img alt="Universal: Apple Silicon + Intel" src="https://img.shields.io/badge/Universal-Apple%20Silicon%20%2B%20Intel-5E5CE6"> <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white"> <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"> | [github.com/hobbyworker/WaffleApple](https://github.com/hobbyworker/WaffleApple) |
+| **WaffleWin**<br><img alt="Windows 10 (2004)+ · 11" src="https://img.shields.io/badge/Windows-10%20(2004)%2B%20·%2011-0078D4?logo=windows&logoColor=white"> <img alt="x64 · ARM64" src="https://img.shields.io/badge/x64%20·%20ARM64-5E5CE6"> <img alt=".NET 10 · WinUI 3" src="https://img.shields.io/badge/.NET%2010-WinUI%203-512BD4?logo=dotnet&logoColor=white"> <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"> | [github.com/hobbyworker/WaffleWin](https://github.com/hobbyworker/WaffleWin) |
+
+## 다운로드
+
+[Releases](https://github.com/hobbyworker/WaffleApple/releases/latest)에서 DMG를 받아 열고 **Waffle.app**을 응용 프로그램 폴더로 끌어다 놓습니다. 처음 열면 손쉬운 사용 권한(macOS 27부터는 기기 제어 및 데이터 접근)을 켜 달라고 안내합니다. 업데이트는 앱이 스스로 합니다.
 
 ## 요구 사항
 

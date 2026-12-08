@@ -9,6 +9,8 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
+<p align="center"><a href="https://waffle.hobbyworker.me/zh-hant/">網站</a> · <a href="https://hobbyworker.me/zh-hant/projects/waffle/">部落格</a> · <a href="mailto:support@hobbyworker.me">聯絡</a></p>
+
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <b>繁體中文</b></p>
 
 Waffle 是一款用網格整理視窗的 macOS 選單列 App。用快速鍵叫出網格並選擇格子，最前方的視窗就會精準地放進那個範圍；常用的佈局可以儲存到一個快速鍵上。
@@ -28,6 +30,19 @@ Waffle 是一款用網格整理視窗的 macOS 選單列 App。用快速鍵叫�
 - **不透明度**：網格和網格以外的區域可分別設定
 - **輸出、輸入和重置設定**（包括佈局列表和快速鍵）
 - 選單列 App、登入時自動啟動、可選的 Dock 圖像、淺色與深色外觀、21 種語言
+
+## macOS 與 Windows
+
+Waffle 可在 macOS 和 Windows 上執行。同樣的功能，針對各自的作業系統分別打造。
+
+| 儲存庫 | GitHub |
+|---|---|
+| **WaffleApple**<br><img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-0A84FF?logo=apple&logoColor=white"> <img alt="Universal: Apple Silicon + Intel" src="https://img.shields.io/badge/Universal-Apple%20Silicon%20%2B%20Intel-5E5CE6"> <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white"> <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"> | [github.com/hobbyworker/WaffleApple](https://github.com/hobbyworker/WaffleApple) |
+| **WaffleWin**<br><img alt="Windows 10 (2004)+ · 11" src="https://img.shields.io/badge/Windows-10%20(2004)%2B%20·%2011-0078D4?logo=windows&logoColor=white"> <img alt="x64 · ARM64" src="https://img.shields.io/badge/x64%20·%20ARM64-5E5CE6"> <img alt=".NET 10 · WinUI 3" src="https://img.shields.io/badge/.NET%2010-WinUI%203-512BD4?logo=dotnet&logoColor=white"> <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"> | [github.com/hobbyworker/WaffleWin](https://github.com/hobbyworker/WaffleWin) |
+
+## 下載
+
+從 [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest) 下載 DMG 並打開，把 **Waffle.app** 拖進「應用程式」檔案夾。第一次打開時，App 會引導你開啟「輔助使用」權限（自 macOS 27 起改稱「裝置控制和資料取用」）。App 會自行更新。
 
 ## 系統需求
 

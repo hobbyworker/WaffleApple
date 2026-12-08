@@ -9,6 +9,8 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
+<p align="center"><a href="https://waffle.hobbyworker.me/tr/">Web sitesi</a> · <a href="https://hobbyworker.me/en/projects/waffle/">Blog</a> · <a href="mailto:support@hobbyworker.me">İletişim</a></p>
+
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <b>Türkçe</b> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Waffle, pencereleri ızgara üzerinde düzenleyen bir macOS menü çubuğu uygulamasıdır. Bir kısayolla
@@ -40,6 +42,19 @@ penceresinin bir bölmesi ve güncellemeleri — burada yer almaz.
 - **Ayarları dışa aktarma, içe aktarma ve sıfırlama**, yerleşim listesi ve kısayollar dahil
 - Menü çubuğu uygulaması, oturum açıldığında otomatik başlatma, isteğe bağlı Dock simgesi, açık ve
   koyu görünüş, 21 dil
+
+## macOS ve Windows
+
+Waffle, macOS ve Windows’ta çalışır. Her sürüm, aynı özelliklerle kendi sistemi için ayrı olarak geliştirildi.
+
+| Depo | GitHub |
+|---|---|
+| **WaffleApple**<br><img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-0A84FF?logo=apple&logoColor=white"> <img alt="Universal: Apple Silicon + Intel" src="https://img.shields.io/badge/Universal-Apple%20Silicon%20%2B%20Intel-5E5CE6"> <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white"> <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"> | [github.com/hobbyworker/WaffleApple](https://github.com/hobbyworker/WaffleApple) |
+| **WaffleWin**<br><img alt="Windows 10 (2004)+ · 11" src="https://img.shields.io/badge/Windows-10%20(2004)%2B%20·%2011-0078D4?logo=windows&logoColor=white"> <img alt="x64 · ARM64" src="https://img.shields.io/badge/x64%20·%20ARM64-5E5CE6"> <img alt=".NET 10 · WinUI 3" src="https://img.shields.io/badge/.NET%2010-WinUI%203-512BD4?logo=dotnet&logoColor=white"> <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"> | [github.com/hobbyworker/WaffleWin](https://github.com/hobbyworker/WaffleWin) |
+
+## İndir
+
+DMG dosyasını [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest) sayfasından indirip açın ve **Waffle.app** uygulamasını Uygulamalar klasörüne sürükleyin. İlk açılışta uygulama, Erişilebilirlik iznini (macOS 27’den itibaren Aygıt Denetimi ve Veri Erişimi) açmanız için size yol gösterir. Uygulama kendi kendini günceller.
 
 ## Gereksinimler
 

@@ -9,6 +9,8 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
+<p align="center"><a href="https://waffle.hobbyworker.me/hi/">वेबसाइट</a> · <a href="https://hobbyworker.me/en/projects/waffle/">ब्लॉग</a> · <a href="mailto:support@hobbyworker.me">संपर्क</a></p>
+
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <b>हिन्दी</b> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Waffle एक macOS मेनू बार ऐप है, जो विंडो को ग्रिड पर व्यवस्थित करता है। शॉर्टकट से ग्रिड खोलें और सेल चुनें — सबसे आगे
@@ -34,6 +36,19 @@ Waffle एक macOS मेनू बार ऐप है, जो विंडो
 - **अपारदर्शिता** — ग्रिड और उसके आसपास के हिस्से के लिए अलग-अलग तय होती है
 - **सेटिंग एक्सपोर्ट, इंपोर्ट और रीसेट करें**, लेआउट की सूची और शॉर्टकट समेत
 - मेनू बार ऐप, लॉगइन पर अपने-आप खुलना, वैकल्पिक Dock आइकॉन, लाइट और डार्क, 21 भाषाएँ
+
+## macOS और Windows
+
+Waffle macOS और Windows पर चलता है। हर संस्करण अपने सिस्टम के लिए अलग से बनाया गया है, सुविधाएँ एक जैसी हैं।
+
+| रिपॉज़िटरी | GitHub |
+|---|---|
+| **WaffleApple**<br><img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-0A84FF?logo=apple&logoColor=white"> <img alt="Universal: Apple Silicon + Intel" src="https://img.shields.io/badge/Universal-Apple%20Silicon%20%2B%20Intel-5E5CE6"> <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white"> <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"> | [github.com/hobbyworker/WaffleApple](https://github.com/hobbyworker/WaffleApple) |
+| **WaffleWin**<br><img alt="Windows 10 (2004)+ · 11" src="https://img.shields.io/badge/Windows-10%20(2004)%2B%20·%2011-0078D4?logo=windows&logoColor=white"> <img alt="x64 · ARM64" src="https://img.shields.io/badge/x64%20·%20ARM64-5E5CE6"> <img alt=".NET 10 · WinUI 3" src="https://img.shields.io/badge/.NET%2010-WinUI%203-512BD4?logo=dotnet&logoColor=white"> <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"> | [github.com/hobbyworker/WaffleWin](https://github.com/hobbyworker/WaffleWin) |
+
+## डाउनलोड
+
+[Releases](https://github.com/hobbyworker/WaffleApple/releases/latest) से DMG डाउनलोड करके खोलें और **Waffle.app** को Applications फ़ोल्डर में खींच दें। पहली बार खोलने पर ऐप ऐक्सेसिबिलिटी की अनुमति (macOS 27 से डिवाइस नियंत्रण और डेटा ऐक्सेस) चालू करने का तरीक़ा बताता है। ऐप खुद को अपडेट रखता है।
 
 ## आवश्यकताएँ
 

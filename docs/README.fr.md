@@ -9,6 +9,8 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
+<p align="center"><a href="https://waffle.hobbyworker.me/fr/">Site web</a> · <a href="https://hobbyworker.me/fr/projects/waffle/">Blog</a> · <a href="mailto:support@hobbyworker.me">Contact</a></p>
+
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <b>Français</b> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Waffle est une app de barre des menus pour macOS qui organise les fenêtres sur une grille. Affichez
@@ -40,6 +42,19 @@ figurent pas : les icônes, une sous-fenêtre des Réglages et les mises à jou
 - **Exporter, importer et réinitialiser les réglages**, liste des dispositions et raccourcis compris
 - App de barre des menus, démarrage à l’ouverture de session, icône du Dock facultative, mode clair
   et sombre, 21 langues
+
+## macOS et Windows
+
+Waffle fonctionne sur macOS et sur Windows. Chaque édition est conçue séparément pour son système, avec les mêmes fonctions.
+
+| Dépôt | GitHub |
+|---|---|
+| **WaffleApple**<br><img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-0A84FF?logo=apple&logoColor=white"> <img alt="Universal: Apple Silicon + Intel" src="https://img.shields.io/badge/Universal-Apple%20Silicon%20%2B%20Intel-5E5CE6"> <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white"> <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"> | [github.com/hobbyworker/WaffleApple](https://github.com/hobbyworker/WaffleApple) |
+| **WaffleWin**<br><img alt="Windows 10 (2004)+ · 11" src="https://img.shields.io/badge/Windows-10%20(2004)%2B%20·%2011-0078D4?logo=windows&logoColor=white"> <img alt="x64 · ARM64" src="https://img.shields.io/badge/x64%20·%20ARM64-5E5CE6"> <img alt=".NET 10 · WinUI 3" src="https://img.shields.io/badge/.NET%2010-WinUI%203-512BD4?logo=dotnet&logoColor=white"> <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"> | [github.com/hobbyworker/WaffleWin](https://github.com/hobbyworker/WaffleWin) |
+
+## Téléchargement
+
+Téléchargez le DMG depuis [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest), ouvrez-le et faites glisser **Waffle.app** dans le dossier Applications. Au premier lancement, l’app vous guide pour activer l’autorisation Accessibilité (Contrôle de l’appareil et accès aux données à partir de macOS 27). L’app se met à jour elle-même.
 
 ## Configuration requise
 

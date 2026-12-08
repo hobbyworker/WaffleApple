@@ -9,6 +9,8 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
+<p align="center"><a href="https://waffle.hobbyworker.me/vi/">Trang web</a> · <a href="https://hobbyworker.me/vi/projects/waffle/">Blog</a> · <a href="mailto:support@hobbyworker.me">Liên hệ</a></p>
+
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <b>Tiếng Việt</b> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Waffle là ứng dụng trên thanh menu của macOS, giúp sắp xếp cửa sổ theo lưới. Dùng phím tắt để mở lưới rồi chọn
@@ -34,6 +36,19 @@ một trang trong cửa sổ Cài đặt và tính năng cập nhật.
 - **Xuất, nhập và đặt lại cài đặt** (gồm cả danh sách bố cục và phím tắt)
 - Ứng dụng trên thanh menu, tự mở khi đăng nhập, tùy chọn hiện biểu tượng trong Dock, giao diện sáng và tối,
   21 ngôn ngữ
+
+## macOS và Windows
+
+Waffle chạy trên macOS và Windows. Mỗi bản được làm riêng cho hệ điều hành của nó, với cùng các tính năng.
+
+| Kho mã | GitHub |
+|---|---|
+| **WaffleApple**<br><img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-0A84FF?logo=apple&logoColor=white"> <img alt="Universal: Apple Silicon + Intel" src="https://img.shields.io/badge/Universal-Apple%20Silicon%20%2B%20Intel-5E5CE6"> <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white"> <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"> | [github.com/hobbyworker/WaffleApple](https://github.com/hobbyworker/WaffleApple) |
+| **WaffleWin**<br><img alt="Windows 10 (2004)+ · 11" src="https://img.shields.io/badge/Windows-10%20(2004)%2B%20·%2011-0078D4?logo=windows&logoColor=white"> <img alt="x64 · ARM64" src="https://img.shields.io/badge/x64%20·%20ARM64-5E5CE6"> <img alt=".NET 10 · WinUI 3" src="https://img.shields.io/badge/.NET%2010-WinUI%203-512BD4?logo=dotnet&logoColor=white"> <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"> | [github.com/hobbyworker/WaffleWin](https://github.com/hobbyworker/WaffleWin) |
+
+## Tải về
+
+Tải tệp DMG từ [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest), mở ra rồi kéo **Waffle.app** vào thư mục Applications. Lần mở đầu tiên, ứng dụng sẽ hướng dẫn bạn bật quyền Trợ năng (từ macOS 27 có tên Điều khiển thiết bị và truy cập dữ liệu). Ứng dụng tự cập nhật.
 
 ## Yêu cầu
 
