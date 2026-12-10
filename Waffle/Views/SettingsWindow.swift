@@ -17,10 +17,14 @@ final class SettingsWindowOpener {
         didSet { bringForward() }
     }
     private var asked = false
+    /// The pane Settings is asked to show — Settings takes it as the pane it keeps (`PreferenceView`).
+    let paneRequest = SettingsPaneRequest()
 
     /// Fires the app menu's **Settings… ⌘,** item, which SwiftUI keeps in `NSApp.mainMenu` even
-    /// in accessory mode. `showSettingsWindow:` is refused.
-    func show() {
+    /// in accessory mode. `showSettingsWindow:` is refused. With a `pane`, Settings shows that pane —
+    /// asked for first, so it does whether Settings is up or not.
+    func show(pane: String? = nil) {
+        if let pane { paneRequest.pane = pane }
         // 액세서리 앱은 스스로 앞으로 나오지 않는다 — 먼저 활성화해야 설정 창이 키가 된다.
         NSApp.activate(ignoringOtherApps: true)
         guard let appMenu = NSApp.mainMenu?.items.first?.submenu,
@@ -43,6 +47,14 @@ final class SettingsWindowOpener {
         window.orderFrontRegardless()
         window.makeKey()
     }
+}
+
+/// A pane asked for from outside Settings — the panel's button beside the gear, a notice. Settings shows it and
+/// keeps it as its own pane, then clears the request.
+@MainActor
+@Observable
+final class SettingsPaneRequest {
+    var pane: String?
 }
 
 /// Hands Settings' window to the opener, which brings it forward when it opens.

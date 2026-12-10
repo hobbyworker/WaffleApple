@@ -209,6 +209,41 @@ struct CornerPaletteTests {
         #expect(useCase.heldWindow?.frame == CGRect(x: 330, y: 330, width: 800, height: 600))
     }
 
+    /// 끌기가 시작된 곳에서 창을 못 찾았으면 포인터 자리에서 다시 찾는다 — 누른 자리는 다시 묻지 않는다(창이 떠나고
+    /// 그 뒤의 것이 남은 자리다).
+    @Test
+    func aWindowMissedWhereTheDragBeganIsLookedForAtThePointer() {
+        let (useCase, windows) = makeUseCase(window: CGRect(x: 300, y: 300, width: 800, height: 600))
+        let frame = windows.frame
+        windows.frame = nil                                                                  // 첫 순간에는 AX 가 창을 못 찾는다
+        #expect(!useCase.dragBegan(pressedAt: CGPoint(x: 400, y: 310), pointer: CGPoint(x: 400, y: 310)))
+        windows.frame = frame.map { $0.offsetBy(dx: -200, dy: 100) }                         // 창이 포인터를 따라왔다
+        #expect(!useCase.findHeldWindow(at: CGPoint(x: 400, y: 310)))                        // 누른 자리 — 이제 창 밖
+        #expect(useCase.findHeldWindow(at: CGPoint(x: 200, y: 410)))
+        #expect(useCase.heldWindow?.frame == CGRect(x: 100, y: 400, width: 800, height: 600))
+        windows.frame = CGRect(x: 0, y: 25, width: 800, height: 600)
+        #expect(useCase.isMovingHeldWindow(into: .topLeft, of: primary))
+    }
+
+    /// 늦게 찾은 창은 움직였을 때만 친다 — 창이 아닌 끌기(바탕화면의 아이콘 · 고르기)가 위에 붙은 창의 제목 띠를 지나 위 자리에서
+    /// 멈춰도, macOS 의 미리 보기가 떠 있어도(다른 창을 끄는 중) 열지 않는다. macOS 의 창은 끌기가 시작될 때 적어 둔다.
+    @Test
+    func aWindowFoundLateCountsOnlyOnceItHasMoved() {
+        let tiling = FakeTiling()
+        let (useCase, windows) = makeUseCase(window: CGRect(x: 0, y: 25, width: 800, height: 600), tiling: tiling)
+        #expect(!useCase.dragBegan(pressedAt: CGPoint(x: 1500, y: 900), pointer: CGPoint(x: 1500, y: 900)))
+        #expect(tiling.watched == 1)
+        #expect(useCase.findHeldWindow(at: CGPoint(x: 400, y: 40)))                         // 제목 띠를 지난다
+        #expect(tiling.watched == 1)
+        let byPointer = SpotFound(spot: .topLeft, screen: primary, bySystem: false)
+        let bySystem = SpotFound(spot: .topLeft, screen: primary, bySystem: true)
+        #expect(!useCase.carriesHeldWindow(into: byPointer))
+        #expect(!useCase.carriesHeldWindow(into: bySystem))
+        windows.frame = CGRect(x: -150, y: 25, width: 800, height: 600)                      // 끌려 왔다
+        #expect(useCase.carriesHeldWindow(into: byPointer))
+        #expect(useCase.carriesHeldWindow(into: bySystem))
+    }
+
     @Test
     func onlyADragThatMovesTheWindowCounts() {
         let (useCase, windows) = makeUseCase(window: CGRect(x: 300, y: 300, width: 800, height: 600))

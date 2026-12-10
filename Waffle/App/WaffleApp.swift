@@ -65,7 +65,8 @@ struct WaffleApp: App {
                            accessibility: services.accessibility, settings: services.settings,
                            interface: services.interface, grid: services.grid, corner: services.corner,
                            developerLog: services.developerLog, logWindow: services.logWindow,
-                           appInfo: services.appInfo, extraPanes: services.extraPanes)
+                           appInfo: services.appInfo, extraPanes: services.extraPanes,
+                           paneRequest: services.settingsWindow.paneRequest)
                 .preferredColorScheme(scheme)
                 .background(SettingsWindowReader(opener: services.settingsWindow))
         }

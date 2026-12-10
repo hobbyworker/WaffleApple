@@ -35,6 +35,9 @@ public final class CornerPaletteUseCase {
     private var held: TargetWindow?
     /// Where on `held` the drag began.
     private var pressedAt: CGPoint?
+    /// Whether `held` was found only after the drag began, at the pointer — then the pointer may merely have passed
+    /// over it, so it counts only once it has moved.
+    private var heldFoundLate = false
 
     /// Points a window may drift without counting as moved or resized — apps round.
     public static let tolerance: CGFloat = 2
@@ -84,11 +87,13 @@ public final class CornerPaletteUseCase {
     /// A drag began — pressed at `pressed`, the pointer now at `pointer`: remember the window it
     /// carries, if there is one. A window being moved follows the pointer and may have left the
     /// point pressed already — what is behind it there would be taken instead — so the pointer is
-    /// asked first, then the point pressed.
+    /// asked first, then the point pressed. macOS's windows are noted now, found or not: a preview macOS shows after
+    /// this is the drag's.
     @discardableResult
     public func dragBegan(pressedAt pressed: CGPoint, pointer: CGPoint) -> Bool {
         held = nil
         pressedAt = nil
+        heldFoundLate = false
         for point in [pointer, pressed] {
             if let window = windows.window(at: point) {
                 held = window
@@ -96,13 +101,36 @@ public final class CornerPaletteUseCase {
                 break
             }
         }
-        if held != nil { tiling.beginWatching() }
+        tiling.beginWatching()
         return held != nil
+    }
+
+    /// No window was found where the drag began: look again at the pointer — a window being moved follows it, so it
+    /// is there once it moves, though AX can miss it in a drag's first moment. Only the pointer: the point pressed
+    /// has been left behind, and what is there now is behind the window. A drag that moves no window may cross one
+    /// too, so a window found this way counts only once it has moved (`carriesHeldWindow`).
+    @discardableResult
+    public func findHeldWindow(at pointer: CGPoint) -> Bool {
+        guard held == nil else { return true }
+        guard let window = windows.window(at: pointer) else { return false }
+        held = window
+        pressedAt = nil
+        heldFoundLate = true
+        return true
     }
 
     public func dragEnded() {
         held = nil
         pressedAt = nil
+        heldFoundLate = false
+    }
+
+    /// Whether the drag, resting at `found`, is moving the window it holds — what opens the palette there. macOS
+    /// previews only a window being moved, so its preview says so for the window the drag began on; a window found
+    /// later has to have moved.
+    public func carriesHeldWindow(into found: SpotFound) -> Bool {
+        guard held != nil else { return false }
+        return (found.bySystem && !heldFoundLate) || isMovingHeldWindow(into: found.spot, of: found.screen)
     }
 
     /// Where the drag is, as far as the palette goes. Where macOS tiles, the spot whose tiling

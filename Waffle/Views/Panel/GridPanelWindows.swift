@@ -23,11 +23,14 @@ final class GridPanelWindows: GridPanelPresenter {
     private let host: (GridPanelView) -> NSView
     private var panel: GridPanel?
     private var preview: ResizePreviewWindow?
+    /// Counts the panel's shows and hides. A fade-out orders the panel out only if it is still the last of
+    /// them when it finishes — a panel shown again meanwhile stays.
+    private var fades = 0
 
     /// - Parameters:
     ///   - extraFeature: a feature from outside this repository — its notice shows at the panel's foot.
-    ///   - host: puts the panel's view in a view — the composition root's, which picks where the view
-    ///     keeps its own state (the Settings pane a notice opens).
+    ///   - host: puts the panel's view in a view — the composition root's, which picks where the views in it
+    ///     keep their own state.
     init(controller: GridPanelController, interface: InterfaceSettingsViewModel, settingsWindow: SettingsWindowOpener,
          extraFeature: (any ExtraFeature)?, host: @escaping (GridPanelView) -> NSView) {
         self.controller = controller
@@ -42,6 +45,7 @@ final class GridPanelWindows: GridPanelPresenter {
     func present(centredOn area: CGRect) {
         let panel = self.panel ?? makePanel()
         self.panel = panel
+        fades += 1
         panel.appearance = interface.appearance.nsAppearance
         place(panel, centredOn: AppKitSpace.frame(area))
 
@@ -76,21 +80,26 @@ final class GridPanelWindows: GridPanelPresenter {
                        display: true)
     }
 
+    /// Fades the panel out and orders it out when the fade is done. Not on a timer of the fade's length: a busy
+    /// moment can hold the fade back past it, and a panel that missed its turn stays up unseen — the next toggle
+    /// then hides it instead of showing it.
     func dismiss() {
         guard let panel, panel.isVisible else { return }
+        fades += 1
         guard Self.animates else {
             panel.orderOut(nil)
             return
         }
-        NSAnimationContext.runAnimationGroup { context in
+        let fade = fades
+        NSAnimationContext.runAnimationGroup({ context in
             context.duration = 0.1
             panel.animator().alphaValue = 0
-        }
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(110))
-            // Shown again in the meantime? Then it's no longer ours to hide.
-            if panel.alphaValue == 0 { panel.orderOut(nil) }
-        }
+        }, completionHandler: { [weak self] in
+            MainActor.assumeIsolated {
+                // Shown again in the meantime? Then it's no longer this fade's to hide.
+                if self?.fades == fade { panel.orderOut(nil) }
+            }
+        })
     }
 
     func redrawShadow() {
@@ -162,7 +171,7 @@ final class GridPanelWindows: GridPanelPresenter {
             openSettings: { [weak controller] in controller?.openSettings() },
             close: { [weak controller] in controller?.dismiss() },
             closeNotice: { [weak controller] in controller?.closeNotice() },
-            openPane: { [weak controller] in controller?.openPane() },
+            openPane: { [weak controller] in controller?.openPane($0) },
             beforeDragStep: { Self.keepKeyEventsComing() })
         let panel = GridPanel(content: host(GridPanelView(model: controller.model, actions: actions,
                                                           extraFeature: extraFeature)))
@@ -177,6 +186,10 @@ final class GridPanelWindows: GridPanelPresenter {
 
     func showSettings() {
         settingsWindow.show()
+    }
+
+    func showSettings(on pane: String) {
+        settingsWindow.show(pane: pane)
     }
 
     func showPreview(_ frame: CGRect) {

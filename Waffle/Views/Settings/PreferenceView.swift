@@ -25,6 +25,8 @@ struct PreferenceView: View {
     let appInfo: AppInfo
     /// Panes from outside this repository, as this build has them.
     let extraPanes: ExtraPanes
+    /// A pane asked for from outside Settings — shown at once, then kept as the pane shown.
+    let paneRequest: SettingsPaneRequest
 
     /// The pane shown — the screen's own, kept so the window opens on it again and the app menu's
     /// About item can pick the About pane before calling `openSettings()`.
@@ -40,7 +42,7 @@ struct PreferenceView: View {
         Binding(
             get: {
                 let panes = (PreferenceTab.primary + PreferenceTab.secondary).map(\.rawValue) + outsidePanes.map(\.id)
-                return SettingsPanes.shown(kept: settingsPane, among: panes) ?? PreferenceTab.general.rawValue
+                return SettingsPanes.shown(kept: paneRequest.pane ?? settingsPane, among: panes) ?? PreferenceTab.general.rawValue
             },
             set: { settingsPane = $0 }
         )
@@ -54,6 +56,11 @@ struct PreferenceView: View {
         }
         .frame(width: 700, height: 520)
         .textContentType(.noAutoFill)
+        .onChange(of: paneRequest.pane, initial: true) { _, pane in
+            guard let pane else { return }
+            settingsPane = pane
+            paneRequest.pane = nil
+        }
     }
 
     private var sidebar: some View {

@@ -59,11 +59,15 @@ public final class CornerPaletteController {
     static let placeDelay: Duration = .milliseconds(60)
     /// Wandering this far from the tiles closes the palette until the next rest.
     static let leaveDistance: CGFloat = 160
+    /// How long a drag that began with no window found looks for one at the pointer before it means nothing here.
+    static let seekTime: Duration = .milliseconds(500)
 
     private enum Phase {
         case idle
         /// The button is down; nothing asked about the window yet.
         case pressed(at: CGPoint)
+        /// No window was found where the drag began; looked for at the pointer until `seekTime` from `since`.
+        case seeking(since: Duration)
         /// Not dragging a window — the rest of this drag means nothing here.
         case ignoring
         /// Moving a window. `resting` is the spot a hold is being timed at, and since when.
@@ -146,14 +150,16 @@ public final class CornerPaletteController {
         case .idle, .ignoring:
             return
         case .pressed(let start):
-            // Asked once per drag, and only once it is one: a plain click asks nothing.
-            guard palette.dragBegan(pressedAt: start, pointer: point) else {
-                phase = .ignoring
+            // Asked once it is a drag: a plain click asks nothing. Nothing found yet — the watcher looks again at the
+            // pointer for a moment, every `lookInterval`.
+            if !palette.dragBegan(pressedAt: start, pointer: point) {
+                phase = .seeking(since: now())
+                startWatching()
                 return
             }
             phase = .dragging(resting: nil)
             startWatching()
-        case .dragging:
+        case .seeking, .dragging:
             return
         case .open(let open):
             if Self.distance(from: point, to: open.windowFrame) > Self.leaveDistance {
@@ -178,6 +184,13 @@ public final class CornerPaletteController {
 
     private func look() {
         switch phase {
+        case .seeking(let since):
+            if palette.findHeldWindow(at: palette.pointer()) {
+                phase = .dragging(resting: nil)
+            } else if now() - since >= Self.seekTime {
+                phase = .ignoring
+                stopWatching()
+            }
         case .dragging(let resting):
             lookForSpot(resting: resting)
         case .open(let open):
@@ -215,9 +228,8 @@ public final class CornerPaletteController {
             return
         }
         guard now() - resting.since >= Self.holdDelay else { return }
-        // macOS only previews a window being moved. By the pointer alone, check — and if not
-        // yet, time it again: the window may still get going.
-        guard found.bySystem || palette.isMovingHeldWindow(into: found.spot, of: found.screen) else {
+        // Only a drag moving its window opens it — and if not yet, time it again: the window may still get going.
+        guard palette.carriesHeldWindow(into: found) else {
             phase = .dragging(resting: nil)
             return
         }

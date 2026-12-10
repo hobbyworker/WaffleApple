@@ -41,6 +41,8 @@ public protocol GridPanelPresenter: AnyObject {
     func hidePreview()
     /// Settings, brought up — what the panel's gear opens.
     func showSettings()
+    /// Settings, brought up on the pane with this id — what the feature's button and a notice open.
+    func showSettings(on pane: String)
 }
 
 @MainActor
@@ -285,10 +287,12 @@ public final class GridPanelController {
     }
 
     /// A pane asked for from the panel — the button beside the gear, a notice's action: as the gear
-    /// does — Settings comes up (on that pane — the screen writes it), and the panel closes unless it
-    /// is kept open.
-    public func openPane() {
-        openSettings()
+    /// does — Settings comes up, on that pane, and the panel closes unless it is kept open.
+    public func openPane(_ pane: String) {
+        if !settings.keepsPanelOpen {
+            dismiss()
+        }
+        presenter?.showSettings(on: pane)
     }
 
     /// macOS's key code for Esc (`kVK_Escape`).

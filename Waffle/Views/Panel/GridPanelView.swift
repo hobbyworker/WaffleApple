@@ -25,7 +25,7 @@ struct GridPanelView: View {
         /// The notice's own close.
         var closeNotice: () -> Void
         /// A pane of Settings asked for from the panel — the notice's action, the feature's button.
-        var openPane: () -> Void
+        var openPane: (String) -> Void
         /// Before each drag step — see `GridSelectionView.beforeDragStep`.
         var beforeDragStep: () -> Void = {}
     }
@@ -34,10 +34,6 @@ struct GridPanelView: View {
     let actions: Actions
     /// A feature from outside this repository, as this build has it — the notice at the foot is its.
     let extraFeature: (any ExtraFeature)?
-
-    /// The pane Settings shows — the screen's own, written before Settings comes up on a pane the
-    /// notice asks for, as the app menu's About item does.
-    @AppStorage(PreferenceTab.storageKey) private var settingsPane: String?
 
     /// Whether the pointer is on the close button — the only time the Esc hint shows.
     @State private var isPointingAtClose = false
@@ -219,8 +215,7 @@ struct GridPanelView: View {
                         HStack(spacing: 6) {
                             if let extra {
                                 Button {
-                                    settingsPane = extra.pane
-                                    actions.openPane()
+                                    actions.openPane(extra.pane)
                                 } label: {
                                     Image(systemName: extra.symbol)
                                         .imageScale(.medium)
@@ -319,10 +314,7 @@ struct GridPanelView: View {
     private func notice(from feature: any ExtraFeature, width: CGFloat) -> some View {
         VStack(spacing: 10) {
             Divider()
-            feature.panelNotice(openPane: { pane in
-                settingsPane = pane
-                actions.openPane()
-            }, close: { actions.closeNotice() })
+            feature.panelNotice(openPane: { actions.openPane($0) }, close: { actions.closeNotice() })
         }
         .frame(width: width)
         .transition(.opacity)

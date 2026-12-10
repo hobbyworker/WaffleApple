@@ -38,8 +38,8 @@ public final class AXWindowRepository: WindowGateway {
         guard let pid = frontmostExternalPID() else { return nil }
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, Self.messagingTimeout)
-        guard let window = Self.element(app, kAXFocusedWindowAttribute)
-                ?? Self.element(app, kAXMainWindowAttribute)
+        guard let window = Self.element(app, kAXFocusedWindowAttribute).flatMap(Self.asWindow)
+                ?? Self.element(app, kAXMainWindowAttribute).flatMap(Self.asWindow)
                 ?? Self.firstWindow(app),
               let frame = Self.frame(of: window)
         else { return nil }
@@ -265,12 +265,8 @@ public final class AXWindowRepository: WindowGateway {
         var current: AXUIElement? = element
         for _ in 0..<20 {
             guard let candidate = current else { return nil }
-            var role: CFTypeRef?
-            if AXUIElementCopyAttributeValue(candidate, kAXRoleAttribute as CFString, &role) == .success,
-               (role as? String) == kAXWindowRole {
-                return candidate
-            }
-            if let window = Self.element(candidate, kAXWindowAttribute) { return window }
+            if let window = asWindow(candidate) { return window }
+            if let window = Self.element(candidate, kAXWindowAttribute).flatMap(asWindow) { return window }
             current = Self.element(candidate, kAXParentAttribute)
         }
         return nil
@@ -280,7 +276,18 @@ public final class AXWindowRepository: WindowGateway {
         var value: CFTypeRef?
         guard AXUIElementCopyAttributeValue(app, kAXWindowsAttribute as CFString, &value) == .success
         else { return nil }
-        return (value as? [AXUIElement])?.first
+        return (value as? [AXUIElement])?.first { asWindow($0) != nil }
+    }
+
+    /// The element, if it is a window — its role says so. An app may hand out something else where a window is asked
+    /// for: Finder, with no window open, gives the desktop (a scroll area the size of the screen) as its focused,
+    /// main and only window, and as the window of every icon on it. That is never a window to place.
+    private static func asWindow(_ element: AXUIElement) -> AXUIElement? {
+        var role: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(element, kAXRoleAttribute as CFString, &role) == .success,
+              (role as? String) == kAXWindowRole
+        else { return nil }
+        return element
     }
 
     static func frame(of window: AXUIElement) -> CGRect? {

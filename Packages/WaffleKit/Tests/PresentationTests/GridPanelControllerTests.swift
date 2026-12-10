@@ -25,6 +25,8 @@ struct GridPanelControllerTests {
         func showPreview(_ frame: CGRect) { previews.append(frame) }
         func hidePreview() {}
         func showSettings() { settingsShown += 1 }
+        var panesShown: [String] = []
+        func showSettings(on pane: String) { panesShown.append(pane) }
     }
 
     /// The panel's clock, moved by the tests.
@@ -392,20 +394,21 @@ struct GridPanelControllerTests {
         #expect(!panel.model.showsNotice)
     }
 
-    /// 패널에서 설정 창의 탭을 부르면(톱니 옆의 단추 · 알림의 단추) 톱니와 같다 — 설정 창이 뜨고, 열어 두지 않은 패널은 닫히고,
-    /// 열어 둔 패널은 그대로다.
+    /// 패널에서 설정 창의 탭을 부르면(톱니 옆의 단추 · 알림의 단추) 톱니와 같다 — 설정 창이 그 탭으로 뜨고, 열어 두지 않은 패널은
+    /// 닫히고, 열어 둔 패널은 그대로다.
     @Test
     func aPaneAskedForDoesAsTheGearDoes() {
         store.set(false, for: .keepsPanelOpen)
         let panel = makePanel()
         panel.show()
-        panel.openPane()
-        #expect(presenter.settingsShown == 1 && !panel.isVisible)
+        panel.openPane("extra")
+        #expect(presenter.panesShown == ["extra"] && !panel.isVisible)
 
         store.set(true, for: .keepsPanelOpen)
         panel.show()
-        panel.openPane()
-        #expect(presenter.settingsShown == 2 && panel.isVisible)
+        panel.openPane("extra")
+        #expect(presenter.panesShown == ["extra", "extra"] && panel.isVisible)
+        #expect(presenter.settingsShown == 0)
     }
 
     /// 아무것도 알림을 가져오지 않았으면 패널에 알림이 없다.
