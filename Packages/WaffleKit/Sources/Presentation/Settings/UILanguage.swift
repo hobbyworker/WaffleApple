@@ -20,6 +20,7 @@ public enum UILanguage {
         "zh-Hant",
         "es",
         "es-419",
+        "pt-PT",
         "pt-BR",
         "fr",
         "de",

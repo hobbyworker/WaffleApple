@@ -3,7 +3,8 @@
 //  WaffleKit — Presentation / Panel
 //
 //  Opens the grid panel, turns what happens in it into placements, and puts up the
-//  preview while an area is being chosen.
+//  preview while an area is being chosen. A notice waiting for the panel (`PanelNotice`) shows
+//  at its foot from the opening it waited for until the panel closes or the notice is closed.
 //
 //  The panel takes the keyboard without activating the app, so the window in front stays
 //  the one being arranged. A kept-open panel follows that window — header, and the screen
@@ -57,6 +58,8 @@ public final class GridPanelController {
     private let runner: LayoutRunner
     private let accessibility: AccessibilityMonitor
     private let feedback: FailureFeedback
+    /// Told of each window the panel places; it holds the notice that waits for the panel.
+    private let notice: PanelNotice
 
     /// The screen the grid stands for: the screen of the window it will move.
     private var screen: DisplayScreen?
@@ -75,13 +78,14 @@ public final class GridPanelController {
 
     public init(placeWindow: PlaceWindowUseCase, settings: GridSettings, layouts: LayoutShortcuts,
                 runner: LayoutRunner, accessibility: AccessibilityMonitor, feedback: FailureFeedback,
-                iconSide: CGFloat, now: @escaping () -> Date) {
+                notice: PanelNotice, iconSide: CGFloat, now: @escaping () -> Date) {
         self.placeWindow = placeWindow
         self.settings = settings
         self.layouts = layouts
         self.runner = runner
         self.accessibility = accessibility
         self.feedback = feedback
+        self.notice = notice
         self.iconSide = iconSide
         self.now = now
     }
@@ -129,6 +133,8 @@ public final class GridPanelController {
         model.gridIsFixed = settings.startsWithDefaultGrid
         model.keepsPanelOpen = settings.keepsPanelOpen
         model.showsResizePreview = settings.showsResizePreview
+        // A notice that waited for the panel is this opening's — set before the panel is sized.
+        if notice.take() { model.showsNotice = true }
         describeTarget(context)
         followFrontWindowWhileKeptOpen()
         watchSettings()
@@ -207,11 +213,20 @@ public final class GridPanelController {
         settingsWatch = nil
     }
 
+    /// Closes the panel, and with it the notice it shows: that one is over.
     public func dismiss() {
         presenter?.hidePreview()
         placeWindow.stopWatchingFrontWindow()
         stopWatchingSettings()
         presenter?.dismiss()
+        model.showsNotice = false
+    }
+
+    /// The notice's own close: it is over, and the panel stays — fitted around what is left.
+    public func closeNotice() {
+        guard model.showsNotice else { return }
+        model.showsNotice = false
+        presenter?.fitToContent()
     }
 
     // MARK: - Panel events
@@ -247,7 +262,7 @@ public final class GridPanelController {
         let report = placeWindow.execute(area: area.area, grid: model.grid.size, on: screen)
         developerLog? { [.placement(.gridPanel, report)] }
         switch report.outcome {
-        case .placed: break
+        case .placed: notice.placed()
         case .noWindow, .failed: feedback.sayNo()
         }
         finishAction()
@@ -267,6 +282,13 @@ public final class GridPanelController {
             dismiss()
         }
         presenter?.showSettings()
+    }
+
+    /// A pane asked for from the panel — the button beside the gear, a notice's action: as the gear
+    /// does — Settings comes up (on that pane — the screen writes it), and the panel closes unless it
+    /// is kept open.
+    public func openPane() {
+        openSettings()
     }
 
     /// macOS's key code for Esc (`kVK_Escape`).

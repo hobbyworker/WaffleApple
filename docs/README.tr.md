@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://waffle.hobbyworker.me/tr/">Web sitesi</a> · <a href="https://hobbyworker.me/en/projects/waffle/">Blog</a> · <a href="mailto:support@hobbyworker.me">İletişim</a></p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <b>Türkçe</b> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <b>Türkçe</b> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Waffle, pencereleri ızgara üzerinde düzenleyen bir macOS menü çubuğu uygulamasıdır. Bir kısayolla
 ızgarayı açıp hücreleri seçtiğinizde öndeki pencere tam olarak o alana yerleşir; sık kullandığınız
@@ -41,7 +41,7 @@ penceresinin bir bölmesi ve güncellemeleri — burada yer almaz.
 - **Opaklık** — ızgara ve çevresindeki alan için ayrı ayrı ayarlanır
 - **Ayarları dışa aktarma, içe aktarma ve sıfırlama**, yerleşim listesi ve kısayollar dahil
 - Menü çubuğu uygulaması, oturum açıldığında otomatik başlatma, isteğe bağlı Dock simgesi, açık ve
-  koyu görünüş, 21 dil
+  koyu görünüş, 22 dil
 
 ## macOS ve Windows
 

@@ -93,9 +93,8 @@ enum CompositionRoot {
         let feedback = SystemBeep()
         let settingsWindow = SettingsWindowOpener()
         let extraPaneProvider = BrandComposition.extraPaneProvider
-        let extraPanes = ExtraPanes(provider: extraPaneProvider,
-                                    settings: PaneValues(UserDefaultsPaneValues(keys: extraPaneProvider?.keptKeys ?? [],
-                                                                                defaults: defaults)),
+        let paneValues = PaneValues(UserDefaultsPaneValues(keys: extraPaneProvider?.keptKeys ?? [], defaults: defaults))
+        let extraPanes = ExtraPanes(provider: extraPaneProvider, settings: paneValues,
                                     baseName: Bundle.main.infoDictionary?["CFBundleName"] as? String)
         let extraFeatureType = BrandComposition.extraFeature
 
@@ -112,16 +111,17 @@ enum CompositionRoot {
         let shortcuts = LayoutShortcuts(repository: UserDefaultsLayoutShortcutRepository(defaults: defaults), hotkeys: hotkeyKeys,
                                         settings: gridSettings, newID: UUID.init)
         let layouts = LayoutShortcutStore(shortcuts: shortcuts)
+        // Each window placed is told to the feature from outside the repository, once it is made (below).
+        let featurePlacements = ExtraFeaturePlacements()
+        let panelNotice = PanelNotice(source: featurePlacements)
         let runner = LayoutRunner(applyLayout: ApplyLayoutShortcutUseCase(windows: windows, screens: screens,
                                                                           settings: gridSettings),
-                                  accessibility: accessibility, feedback: feedback)
+                                  accessibility: accessibility, feedback: feedback, placements: panelNotice)
         let panel = GridPanelController(placeWindow: PlaceWindowUseCase(windows: windows, screens: screens,
                                                                         settings: gridSettings),
                                         settings: gridSettings, layouts: shortcuts, runner: runner,
-                                        accessibility: accessibility, feedback: feedback, iconSide: GridPanelView.iconSide,
-                                        now: Date.init)
-        let panelWindows = GridPanelWindows(controller: panel, interface: interface, settingsWindow: settingsWindow)
-        panel.presenter = panelWindows
+                                        accessibility: accessibility, feedback: feedback, notice: panelNotice,
+                                        iconSide: GridPanelView.iconSide, now: Date.init)
 
         let hotkeys = HotkeyCoordinator(panel: panel, runner: runner,
                                         hotkeys: GlobalHotkeys(hotkeys: hotkeyKeys, layouts: shortcuts))
@@ -129,7 +129,8 @@ enum CompositionRoot {
         let cornerPalette = CornerPaletteController(
             palette: CornerPaletteUseCase(windows: windows, screens: screens, tiling: WindowManagerTilingRepository(),
                                           mouse: GlobalMouseWatcher(), settings: cornerSettings, grid: gridSettings),
-            grid: gridSettings, feedback: feedback, now: Self.elapsedTime(), sleep: { try await Task.sleep(for: $0) })
+            grid: gridSettings, feedback: feedback, placements: panelNotice, now: Self.elapsedTime(),
+            sleep: { try await Task.sleep(for: $0) })
         let paletteWindows = CornerPaletteWindows(model: cornerPalette.model, interface: interface)
         cornerPalette.presenter = paletteWindows
 
@@ -179,8 +180,20 @@ enum CompositionRoot {
                                   host: { NSHostingController(rootView: $0.defaultAppStorage(defaults)) })
         developerLog.window = logWindow
 
-        // Last: a feature from outside the repository may start work of its own when it is made.
-        let extraFeature = extraFeatureType?.make()
+        // Last: a feature from outside the repository may start work of its own when it is made. It keeps what it
+        // remembers under the keys it lists, and hears of each window placed from now on.
+        let extraFeature = extraFeatureType?.make(in: ExtraFeatureContext(
+            appName: appInfo.name, version: appInfo.version,
+            settings: PaneValues(UserDefaultsPaneValues(keys: extraFeatureType?.keptKeys ?? [], defaults: defaults))))
+        featurePlacements.feature = extraFeature
+        // What the panes write, the feature hears of — it may show something that reads it.
+        paneValues.written = { [weak extraFeature] key in extraFeature?.paneValueChanged(forKey: key) }
+        // The panel's windows show the feature's notice, so they come after it. Its view keeps its own state where the
+        // app keeps its settings.
+        let panelWindows = GridPanelWindows(controller: panel, interface: interface, settingsWindow: settingsWindow,
+                                            extraFeature: extraFeature,
+                                            host: { PanelHostingView(rootView: $0.defaultAppStorage(defaults)) })
+        panel.presenter = panelWindows
         let menuBar = MenuBarModel(accessibility: accessibility)
         let statusItem = StatusItemController(panel: panel, menuBar: menuBar, extraFeature: extraFeature,
                                               accessibility: accessibility, interface: interface,
@@ -236,21 +249,23 @@ enum CompositionRoot {
     }
 }
 
-/// What a settings pane from outside the repository remembers, as the screens' contract asks for it,
-/// kept by the data layer — the screens don't know the data layer, nor it them, so the two meet only
-/// here. It only passes the calls on.
+/// What a settings pane or a feature from outside the repository remembers, as the screens' contract asks
+/// for it, kept by the data layer — the screens don't know the data layer, nor it them, so the two meet only
+/// here. It passes the calls on, and tells `written` of each key written.
 private final class PaneValues: ExtraPaneSettings {
     private let values: UserDefaultsPaneValues
+    /// Told the key after each write — set once there is someone to tell.
+    var written: (String) -> Void = { _ in }
 
     init(_ values: UserDefaultsPaneValues) {
         self.values = values
     }
 
     func string(forKey key: String) -> String? { values.string(forKey: key) }
-    func setString(_ value: String, forKey key: String) { values.setString(value, forKey: key) }
+    func setString(_ value: String, forKey key: String) { values.setString(value, forKey: key); written(key) }
     func bool(forKey key: String) -> Bool? { values.bool(forKey: key) }
-    func setBool(_ value: Bool, forKey key: String) { values.setBool(value, forKey: key) }
+    func setBool(_ value: Bool, forKey key: String) { values.setBool(value, forKey: key); written(key) }
     func int(forKey key: String) -> Int? { values.int(forKey: key) }
-    func setInt(_ value: Int, forKey key: String) { values.setInt(value, forKey: key) }
-    func removeValue(forKey key: String) { values.removeValue(forKey: key) }
+    func setInt(_ value: Int, forKey key: String) { values.setInt(value, forKey: key); written(key) }
+    func removeValue(forKey key: String) { values.removeValue(forKey: key); written(key) }
 }

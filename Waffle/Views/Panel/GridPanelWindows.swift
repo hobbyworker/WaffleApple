@@ -4,7 +4,8 @@
 //
 //  The grid panel's windows: the panel, and the preview of where the window will land.
 //  `GridPanelController` decides what happens; this shows it — in AppKit's space, turned from the
-//  top-left frames the controller gives (`AppKitSpace`). The gear opens Settings from here.
+//  top-left frames the controller gives (`AppKitSpace`). The gear opens Settings from here, and so
+//  does a notice from outside the repository at the panel's foot.
 //
 //  A non-activating panel: it takes the keyboard without activating the app, so the
 //  window in front stays the one being arranged.
@@ -18,13 +19,22 @@ final class GridPanelWindows: GridPanelPresenter {
     private let controller: GridPanelController
     private let interface: InterfaceSettingsViewModel
     private let settingsWindow: SettingsWindowOpener
+    private let extraFeature: (any ExtraFeature)?
+    private let host: (GridPanelView) -> NSView
     private var panel: GridPanel?
     private var preview: ResizePreviewWindow?
 
-    init(controller: GridPanelController, interface: InterfaceSettingsViewModel, settingsWindow: SettingsWindowOpener) {
+    /// - Parameters:
+    ///   - extraFeature: a feature from outside this repository — its notice shows at the panel's foot.
+    ///   - host: puts the panel's view in a view — the composition root's, which picks where the view
+    ///     keeps its own state (the Settings pane a notice opens).
+    init(controller: GridPanelController, interface: InterfaceSettingsViewModel, settingsWindow: SettingsWindowOpener,
+         extraFeature: (any ExtraFeature)?, host: @escaping (GridPanelView) -> NSView) {
         self.controller = controller
         self.interface = interface
         self.settingsWindow = settingsWindow
+        self.extraFeature = extraFeature
+        self.host = host
     }
 
     var isVisible: Bool { panel?.isVisible ?? false }
@@ -151,8 +161,11 @@ final class GridPanelWindows: GridPanelPresenter {
             showsResizePreviewChanged: { [weak controller] in controller?.setShowsResizePreview($0) },
             openSettings: { [weak controller] in controller?.openSettings() },
             close: { [weak controller] in controller?.dismiss() },
+            closeNotice: { [weak controller] in controller?.closeNotice() },
+            openPane: { [weak controller] in controller?.openPane() },
             beforeDragStep: { Self.keepKeyEventsComing() })
-        let panel = GridPanel(content: PanelHostingView(rootView: GridPanelView(model: controller.model, actions: actions)))
+        let panel = GridPanel(content: host(GridPanelView(model: controller.model, actions: actions,
+                                                          extraFeature: extraFeature)))
         // What a key does in the panel — Esc, a panel-only layout shortcut — is the controller's.
         panel.keyHandler = { [weak controller] event in
             controller?.keyPressed(keyCode: Int(event.keyCode), modifierFlags: event.modifierFlags.rawValue) ?? false

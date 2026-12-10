@@ -34,6 +34,18 @@ struct SitesTests {
         }
     }
 
+    /// 포르투갈의 포르투갈어는 사이트가 `pt` 로 짓는다 — 소문자로만 바꾸면 `/pt-pt/` 라 404 다.
+    /// 브라질의 것은 그대로 `/pt-br/`.
+    @Test
+    func portugalsPortugueseIsTheSitesPlainPt() {
+        #expect(Sites.url(path: "/support/", language: "pt-PT", host: Self.host)?.absoluteString
+                == "https://example.com/pt/support/")
+        #expect(Sites.url(path: "/", language: "pt-PT", host: Self.host)?.absoluteString
+                == "https://example.com/pt/")
+        #expect(Sites.url(path: "/support/", language: "pt-BR", host: Self.host)?.absoluteString
+                == "https://example.com/pt-br/support/")
+    }
+
     /// 사이트 주소가 없는 빌드는 링크를 만들지 않는다.
     @Test
     func noSiteMeansNoLink() {

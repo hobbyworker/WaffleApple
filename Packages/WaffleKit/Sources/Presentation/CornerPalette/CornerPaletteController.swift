@@ -42,6 +42,8 @@ public final class CornerPaletteController {
     /// Whether to preview where the window will land — Settings ▸ Grid's switch, for Corner too.
     private let grid: GridSettings
     private let feedback: FailureFeedback
+    /// Told of each window the palette places.
+    private let placements: PlacementNotice
     /// A clock that only goes forward, and a wait on it — the composition root's; the tests' own.
     private let now: () -> Duration
     private let sleep: @Sendable (Duration) async throws -> Void
@@ -96,10 +98,12 @@ public final class CornerPaletteController {
     public var developerLog: DeveloperLogWriter?
 
     public init(palette: CornerPaletteUseCase, grid: GridSettings, feedback: FailureFeedback,
-                now: @escaping () -> Duration, sleep: @escaping @Sendable (Duration) async throws -> Void) {
+                placements: PlacementNotice, now: @escaping () -> Duration,
+                sleep: @escaping @Sendable (Duration) async throws -> Void) {
         self.palette = palette
         self.grid = grid
         self.feedback = feedback
+        self.placements = placements
         self.now = now
         self.sleep = sleep
     }
@@ -233,14 +237,17 @@ public final class CornerPaletteController {
         guard let chosen, let window = palette.heldWindow else { return }
         let palette = self.palette
         let feedback = self.feedback
+        let placements = self.placements
         let sleep = self.sleep
         let developerLog = self.developerLog
         Task { @MainActor in
             try? await sleep(Self.placeDelay)
             let report = palette.place(window, at: chosen, on: open.screen)
             developerLog? { [.placement(.corner, report)] }
-            if case .failed = report.outcome {
-                feedback.sayNo()
+            switch report.outcome {
+            case .placed: placements.placed()
+            case .failed: feedback.sayNo()
+            case .noWindow: break
             }
         }
     }

@@ -84,6 +84,12 @@
             "value" : "Registro do %@"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registo do %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -204,6 +210,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "É necessária a permissão “%@”"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "É necessária a permissão “%@”"
@@ -334,6 +346,12 @@
             "value" : "Permissão “%@” necessária…"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permissão “%@” necessária…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -453,6 +471,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permissão “%@” concedida"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permissão “%@” concedida"
@@ -583,6 +607,12 @@
             "value" : "O %1$@ move e redimensiona as janelas de outros apps. O macOS só permite isso para apps com a permissão “%2$@”."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O %1$@ move e redimensiona as janelas de outras apps. O macOS só o permite às apps com a permissão “%2$@”."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -705,6 +735,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O %@ precisa ser reaberto para aplicar a alteração."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O %@ tem de ser reaberto para aplicar a alteração."
           }
         },
         "ru" : {
@@ -831,6 +867,12 @@
             "value" : "Permissão “%@” revogada"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permissão “%@” retirada"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -953,6 +995,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O %@ só lê e altera a posição e o tamanho das janelas. Ele nunca lê o conteúdo delas."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O %@ apenas lê e altera a posição e o tamanho das janelas. Nunca lê o que está dentro delas."
           }
         },
         "ru" : {
@@ -1080,6 +1128,12 @@
             "value" : "Permissão “%@” concedida"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A permissão “%@” foi concedida"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1202,6 +1256,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O %@ usa essa permissão apenas para ler e alterar a posição e o tamanho das janelas."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O %@ utiliza esta permissão apenas para ler e alterar a posição e o tamanho das janelas."
           }
         },
         "ru" : {
@@ -1328,6 +1388,12 @@
             "value" : "O %@ usa os seguintes pacotes de código aberto. Abaixo está o texto original da licença que cada pacote publica em seu repositório."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O %@ utiliza os seguintes pacotes de código aberto. Abaixo encontra-se o texto original da licença que cada pacote publica no respetivo repositório de código-fonte."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1450,6 +1516,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ · grade %2$@ · área %3$@ · tela %4$@ · janela %5$@ → %6$@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · grelha %2$@ · área %3$@ · ecrã %4$@ · janela %5$@ → %6$@"
           }
         },
         "ru" : {
@@ -1576,6 +1648,12 @@
             "value" : "%1$@ · grade %2$@ · área %3$@ · tela %4$@ · janela %5$@ → %6$@, resultado %7$@"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · grelha %2$@ · área %3$@ · ecrã %4$@ · janela %5$@ → %6$@, resultado %7$@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1696,6 +1774,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ — permissão necessária"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ — permissão necessária"
@@ -1825,6 +1909,12 @@
             "value" : "Um atalho global funciona em qualquer lugar. Desativado, ele só funciona quando o painel da grade está em foco."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um atalho global funciona em qualquer lado. Se o desativar, só funciona quando o painel da grelha está em foco."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1947,6 +2037,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sobre"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acerca de"
           }
         },
         "ru" : {
@@ -2074,6 +2170,12 @@
             "value" : "Sobre o App %@"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acerca de %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2193,6 +2295,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acessibilidade"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Acessibilidade"
@@ -2323,6 +2431,12 @@
             "value" : "Adicionar"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicionar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2445,6 +2559,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Todos os ajustes redefinidos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas as definições repostas"
           }
         },
         "ru" : {
@@ -2571,6 +2691,12 @@
             "value" : "Sempre no topo"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sempre em primeiro plano"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2695,6 +2821,12 @@
             "value" : "Talvez outro app esteja usando o arquivo ou você não tenha permissão para abri-lo."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O ficheiro pode estar a ser utilizado por outra app ou pode não ter permissão para o abrir."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2814,6 +2946,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "App"
@@ -2943,6 +3081,12 @@
             "value" : "Aparência"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aspeto"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3062,6 +3206,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fundo"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fundo"
@@ -3191,6 +3341,12 @@
             "value" : "Entre Janelas"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entre janelas"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3310,6 +3466,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entre colunas"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entre colunas"
@@ -3439,6 +3601,12 @@
             "value" : "Entre linhas"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entre linhas"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3558,6 +3726,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inferior"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inferior"
@@ -3688,6 +3862,12 @@
             "value" : "Inferior Esquerda"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canto inferior esquerdo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3813,6 +3993,12 @@
             "value" : "Inferior Direita"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canto inferior direito"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3932,6 +4118,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancelar"
@@ -4061,6 +4253,12 @@
             "value" : "Escolha um arquivo salvo com “Exportar Ajustes”."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha um ficheiro guardado com “Exportar definições”."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4183,6 +4381,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Limpar Registro"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpar registo"
           }
         },
         "ru" : {
@@ -4309,6 +4513,12 @@
             "value" : "Clique em “Abrir Ajustes de Privacidade” e ative o %@ na lista que abrir. Ele já funciona a partir desse momento, sem precisar reabrir o app."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique em “Abrir definições de privacidade” e ative o %@ na lista que se abre. Pode utilizá-lo assim que o fizer, sem ter de o reabrir."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4433,6 +4643,12 @@
             "value" : "Fechar"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fechar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4552,6 +4768,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colunas"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Colunas"
@@ -4682,6 +4904,12 @@
             "value" : "Canto"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canto"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4801,6 +5029,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canto fechado sem escolha: %@"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Canto fechado sem escolha: %@"
@@ -4930,6 +5164,12 @@
             "value" : "Canto: nenhuma janela para colocar"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canto: nenhuma janela para colocar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5049,6 +5289,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canto aberto: %@"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Canto aberto: %@"
@@ -5178,6 +5424,12 @@
             "value" : "Não foi possível colocar com o Canto: %@"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível colocar com o Canto: %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5300,6 +5552,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível colocar com um atalho de layout: %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível colocar com um atalho de disposição: %@"
           }
         },
         "ru" : {
@@ -5426,6 +5684,12 @@
             "value" : "Não foi possível colocar com o painel da grade: %@"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível colocar com o painel da grelha: %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5545,6 +5809,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível reabrir o %@."
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível reabrir o %@."
@@ -5674,6 +5944,12 @@
             "value" : "Não foi possível abrir uma nova cópia do app: %@"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível abrir uma nova cópia da app: %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -5793,6 +6069,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escuro"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Escuro"
@@ -5922,6 +6204,12 @@
             "value" : "Apagar"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6044,6 +6332,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desenvolvedor"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Programador"
           }
         },
         "ru" : {
@@ -6170,6 +6464,12 @@
             "value" : "Modo de desenvolvedor"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de programador"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6292,6 +6592,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Controle do Dispositivo e Acesso a Dados"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlo do dispositivo e acesso a dados"
           }
         },
         "ru" : {
@@ -6423,6 +6729,12 @@
             "value" : "Arraste uma janela até um canto da tela e pare por um instante: aparecem os lugares para onde ela pode ir. Solte sobre o que você quiser. Se soltar na hora, o macOS a ajusta como de costume."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arraste uma janela até um canto do ecrã e pare um instante: aparecem os lugares para onde pode ir. Largue-a sobre aquele que quiser. Se a largar de imediato, o macOS ajusta-a como de costume."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6547,6 +6859,12 @@
             "value" : "Arraste sobre a grade para escolher a área."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arraste sobre a grelha para escolher a área."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6669,6 +6987,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Editar Atalho de Layout"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar atalho de disposição"
           }
         },
         "ru" : {
@@ -6796,6 +7120,12 @@
             "value" : "Editar Lugar"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar lugar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -6915,6 +7245,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editar…"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Editar…"
@@ -7044,6 +7380,12 @@
             "value" : "Ativar Atalho"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ativar atalho"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7163,6 +7505,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esc para fechar"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esc para fechar"
@@ -7292,6 +7640,12 @@
             "value" : "Todos os ajustes voltam ao padrão — inclusive seus layouts e os atalhos deles — e o %@ é reiniciado. Não é possível desfazer."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas as definições voltam aos valores predefinidos — incluindo as suas disposições e os respetivos atalhos — e o %@ é reaberto. Esta ação é irreversível."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7416,6 +7770,12 @@
             "value" : "Exportar Ajustes…"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar definições…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7535,6 +7895,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir o sistema"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seguir o sistema"
@@ -7664,6 +8030,12 @@
             "value" : "Geral"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geral"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -7786,6 +8158,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atalho Global"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atalho global"
           }
         },
         "ru" : {
@@ -7912,6 +8290,12 @@
             "value" : "Grade"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grelha"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8036,6 +8420,12 @@
             "value" : "Tamanho da Grade"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamanho da grelha"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8158,6 +8548,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Painel da grade: nenhuma janela para colocar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Painel da grelha: nenhuma janela para colocar"
           }
         },
         "ru" : {
@@ -8285,6 +8681,12 @@
             "value" : "Ocultar Colunas e Linhas"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar os controlos de colunas e linhas"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8407,6 +8809,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mantenha “Redefinir” pressionado até a contagem terminar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantenha “Repor” premido até a contagem decrescente terminar."
           }
         },
         "ru" : {
@@ -8533,6 +8941,12 @@
             "value" : "Importar Ajustes…"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar definições…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8652,6 +9066,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ir para o mais recente"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ir para o mais recente"
@@ -8781,6 +9201,12 @@
             "value" : "Manter o painel aberto até fechá-lo"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manter o painel aberto até o fechar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -8903,6 +9329,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mantém a janela do registro acima das janelas de outros apps para que nada a cubra."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantém a janela do registo à frente das janelas de outras apps, para que nada a tape."
           }
         },
         "ru" : {
@@ -9029,6 +9461,12 @@
             "value" : "Layouts ilegíveis guardados à parte"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disposições ilegíveis guardadas à parte"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9153,6 +9591,12 @@
             "value" : "Lugares ilegíveis guardados à parte: %@"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lugares ilegíveis guardados à parte: %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9272,6 +9716,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Idioma"
@@ -9402,6 +9852,12 @@
             "value" : "Idioma e Aparência"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma e aspeto"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9521,6 +9977,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma alterado"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Idioma alterado"
@@ -9650,6 +10112,12 @@
             "value" : "Depois"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais tarde"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -9772,6 +10240,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir no início da sessão"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir ao iniciar sessão"
           }
         },
         "ru" : {
@@ -9898,6 +10372,12 @@
             "value" : "Atalho de layout: nenhuma janela para colocar"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atalho de disposição: nenhuma janela para colocar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10017,6 +10497,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esquerda"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esquerda"
@@ -10146,6 +10632,12 @@
             "value" : "Claro"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claro"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10270,6 +10762,12 @@
             "value" : "Registro"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10390,6 +10888,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Margens"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Margens"
@@ -10519,6 +11023,12 @@
             "value" : "Nome"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10641,6 +11151,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Novo Atalho de Layout"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo atalho de disposição"
           }
         },
         "ru" : {
@@ -10768,6 +11284,12 @@
             "value" : "Novo Lugar"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo lugar"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -10887,6 +11409,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novo…"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Novo…"
@@ -11016,6 +11544,12 @@
             "value" : "Nenhum Atalho de Layout"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem atalhos de disposição"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11140,6 +11674,12 @@
             "value" : "Ainda não há entradas no registro."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ainda não há entradas no registo."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11259,6 +11799,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma entrada correspondente."
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhuma entrada correspondente."
@@ -11388,6 +11934,12 @@
             "value" : "Nenhum atalho"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem atalho"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11510,6 +12062,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhuma janela para organizar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há janelas para ajustar"
           }
         },
         "ru" : {
@@ -11637,6 +12195,12 @@
             "value" : "Neste canto nada aparece — o macOS ajusta a janela como de costume."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neste canto não aparece nada — o macOS ajusta a janela como de costume."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11756,6 +12320,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opacidade"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opacidade"
@@ -11885,6 +12455,12 @@
             "value" : "Abrir o %@"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12007,6 +12583,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir Janela do Registro"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir janela do registo"
           }
         },
         "ru" : {
@@ -12133,6 +12715,12 @@
             "value" : "Abrir Ajustes de Privacidade"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir definições de privacidade"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12255,6 +12843,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir Ajustes"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir definições"
           }
         },
         "ru" : {
@@ -12381,6 +12975,12 @@
             "value" : "Licenças de Código Aberto"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licenças de código aberto"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12505,6 +13105,12 @@
             "value" : "Abre o painel da grade sobre a janela ativa de qualquer lugar; pressione de novo para fechar o painel. Deixe em branco para abrir o painel apenas pela barra de menus."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre, em qualquer lado, o painel da grelha da janela da frente; prima o atalho de novo para o fechar. Sem atalho, o painel só abre a partir da barra de menus."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12624,6 +13230,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Painel"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Painel"
@@ -12753,6 +13365,12 @@
             "value" : "Permissões"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permissões"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -12872,6 +13490,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colocada com o Canto: %@"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Colocada com o Canto: %@"
@@ -13001,6 +13625,12 @@
             "value" : "Colocada com um atalho de layout: %@"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colocada com um atalho de disposição: %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13123,6 +13753,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Colocada com o painel da grade: %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colocada com o painel da grelha: %@"
           }
         },
         "ru" : {
@@ -13249,6 +13885,12 @@
             "value" : "Ao repetir o atalho, ir para a próxima tela"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premir de novo o mesmo atalho passa para o ecrã seguinte"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13368,6 +14010,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pré-visualizar onde a janela vai ficar"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pré-visualizar onde a janela vai ficar"
@@ -13497,6 +14145,12 @@
             "value" : "Política de Privacidade"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de privacidade"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13621,6 +14275,12 @@
             "value" : "Opções Rápidas"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opções rápidas"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13743,6 +14403,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encerrar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sair"
           }
         },
         "ru" : {
@@ -13870,6 +14536,12 @@
             "value" : "Encerrar %@"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sair de %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -13992,6 +14664,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Encerre o %@ e abra-o novamente."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saia do %@ e volte a abri-lo."
           }
         },
         "ru" : {
@@ -14118,6 +14796,12 @@
             "value" : "Reabrir Agora"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reabrir agora"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14240,6 +14924,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reabrindo para aplicar os ajustes importados"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A reabrir para aplicar as definições importadas"
           }
         },
         "ru" : {
@@ -14366,6 +15056,12 @@
             "value" : "Reabrindo para aplicar o idioma"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A reabrir para aplicar o idioma"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14488,6 +15184,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Redefinir"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repor"
           }
         },
         "ru" : {
@@ -14614,6 +15316,12 @@
             "value" : "Redefinir Todos os Ajustes…"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repor todas as definições…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14738,6 +15446,12 @@
             "value" : "Deseja redefinir todos os ajustes?"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pretende repor todas as definições?"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14857,6 +15571,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direita"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Direita"
@@ -14986,6 +15706,12 @@
             "value" : "Linhas"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linhas"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15108,6 +15834,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salvar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar"
           }
         },
         "ru" : {
@@ -15234,6 +15966,12 @@
             "value" : "Salvar Registro"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar registo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15356,6 +16094,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salvar Registro…"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar registo…"
           }
         },
         "ru" : {
@@ -15482,6 +16226,12 @@
             "value" : "Salve os layouts que você mais usa e envie a janela ativa para um deles com um único atalho."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarde as disposições que usa muitas vezes e envie a janela da frente para uma delas com um só atalho."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15604,6 +16354,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bordas da Tela"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limites do ecrã"
           }
         },
         "ru" : {
@@ -15730,6 +16486,12 @@
             "value" : "Buscar no registro"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesquisar no registo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -15852,6 +16614,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajustes"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definições"
           }
         },
         "ru" : {
@@ -15978,6 +16746,12 @@
             "value" : "Ajustes exportados"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definições exportadas"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16100,6 +16874,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajustes importados"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definições importadas"
           }
         },
         "ru" : {
@@ -16226,6 +17006,12 @@
             "value" : "Ajustes não exportados: %@"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definições não exportadas: %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16348,6 +17134,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajustes não importados: %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definições não importadas: %@"
           }
         },
         "ru" : {
@@ -16474,6 +17266,12 @@
             "value" : "Ajustes…"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Definições…"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16594,6 +17392,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atalho"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atalho"
@@ -16724,6 +17528,12 @@
             "value" : "Atalhos"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atalhos"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -16847,6 +17657,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar Colunas e Linhas"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar os controlos de colunas e linhas"
           }
         },
         "ru" : {
@@ -16973,6 +17789,12 @@
             "value" : "Abrir o Painel da Grade"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir o painel da grelha"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17095,6 +17917,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar Menu"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar menu"
           }
         },
         "ru" : {
@@ -17221,6 +18049,12 @@
             "value" : "Mostrar ícone no Dock"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar ícone na Dock"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17343,6 +18177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Janela de permissão exibida: “%@” não concedida"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Janela de permissão mostrada: “%@” não concedida"
           }
         },
         "ru" : {
@@ -17469,6 +18309,12 @@
             "value" : "Abrir o painel sempre com esta grade"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir sempre o painel com esta grelha"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17591,6 +18437,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reaberto: %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reaberta: %@"
           }
         },
         "ru" : {
@@ -17717,6 +18569,12 @@
             "value" : "Aberto no início da sessão: %@"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aberta ao iniciar sessão: %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17841,6 +18699,12 @@
             "value" : "Aberto: %@"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aberta: %@"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -17960,6 +18824,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suporte"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suporte"
@@ -18089,6 +18959,12 @@
             "value" : "O idioma base é o inglês. Você pode seguir o idioma do sistema ou escolher um."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O idioma base é o inglês. Pode seguir o idioma do sistema ou escolher um."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18211,6 +19087,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível ler o arquivo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler o ficheiro."
           }
         },
         "ru" : {
@@ -18337,6 +19219,12 @@
             "value" : "Não foi possível gravar o arquivo. Tente salvá-lo em outro local."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível escrever o ficheiro. Experimente guardá-lo noutro local."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18459,6 +19347,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A opacidade da grade e a do restante do painel são definidas separadamente. Quanto menor o valor, mais as janelas atrás aparecem."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A opacidade da grelha e a do resto do painel definem-se em separado. Quanto mais baixa, mais se veem as janelas de trás."
           }
         },
         "ru" : {
@@ -18585,6 +19479,12 @@
             "value" : "Não foi possível salvar os ajustes."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível guardar as definições."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18707,6 +19607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não há espaço suficiente no disco. Libere espaço ou escolha outro local."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não há espaço suficiente no disco. Liberte espaço ou escolha outro local."
           }
         },
         "ru" : {
@@ -18834,6 +19740,12 @@
             "value" : "Eles aparecem a partir do canto nesta ordem. Arraste para reordenar."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparecem a partir do canto por esta ordem. Arraste para alterar a ordem."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -18958,6 +19870,12 @@
             "value" : "Este arquivo foi salvo em uma versão mais recente do %@."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este ficheiro foi guardado numa versão mais recente do %@."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19080,6 +19998,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este não é um arquivo de ajustes do %@."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este não é um ficheiro de definições do %@."
           }
         },
         "ru" : {
@@ -19207,6 +20131,12 @@
             "value" : "Este atalho já é usado por “%@”."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este atalho já está a ser utilizado por “%@”."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19331,6 +20261,12 @@
             "value" : "Este atalho é usado pelo macOS ou por outro app."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este atalho está a ser utilizado pelo macOS ou por outra app."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19450,6 +20386,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Superior"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Superior"
@@ -19580,6 +20522,12 @@
             "value" : "Superior Esquerda"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canto superior esquerdo"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19703,6 +20651,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Superior Direita"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canto superior direito"
           }
         },
         "ru" : {
@@ -19832,6 +20786,12 @@
             "value" : "Atualize o %@ e importe o arquivo novamente."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atualize o %@ e volte a importar o ficheiro."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -19956,6 +20916,12 @@
             "value" : "Usar margens nas bordas"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar margens do ecrã"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20075,6 +21041,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar espaço entre janelas"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Usar espaço entre janelas"
@@ -20205,6 +21177,12 @@
             "value" : "Versão %@ (build %@)"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versão %@ (compilação %@)"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20327,6 +21305,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Com esta opção ativada, o app aparece no Dock e no Seletor de Apps como qualquer outro app. Com ela desativada, o app aparece apenas na barra de menus, mas clicar em qualquer ícone da barra de menus pode fazer as janelas abertas dele ficarem atrás das janelas de outros apps."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando esta opção está ativada, a app aparece na Dock e no seletor de aplicações como qualquer outra app. Quando está desativada, a app aparece apenas na barra de menus, mas clicar em qualquer ícone da barra de menus pode fazer com que as janelas abertas da app passem para trás das janelas de outras apps."
           }
         },
         "ru" : {
@@ -20453,6 +21437,12 @@
             "value" : "Quando está ativado, as colunas e as linhas não podem ser alteradas no painel. Quando está desativado, o painel mantém a última grade definida nele."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com esta opção ativada, as colunas e as linhas não podem ser alteradas no painel. Desativada, o painel mantém a última grelha que definiu nele."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20575,6 +21565,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Com esta opção ativada, o app mantém um registro do que faz, apenas neste Mac. Para relatar um problema, você pode salvá-lo na janela do registro e enviá-lo; ao desativar a opção, o registro é apagado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com esta opção ativada, a app guarda um registo do que faz, apenas neste Mac. Para comunicar um problema, pode guardá-lo a partir da janela do registo e enviá-lo; desativar a opção apaga o registo."
           }
         },
         "ru" : {
@@ -20701,6 +21697,12 @@
             "value" : "As janelas ficam a esta distância das bordas da tela. O controle deslizante anda de 10 em 10 pt; você pode digitar qualquer valor até 200."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As janelas ficam a esta distância dos limites do ecrã. O nivelador avança de 10 em 10 pt; pode escrever qualquer valor até 200 pt."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -20823,6 +21825,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Janelas colocadas lado a lado ficam a esta distância uma da outra. O controle deslizante anda de 10 em 10 pt; você pode digitar qualquer valor até 200."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As janelas colocadas lado a lado ficam a esta distância umas das outras. O nivelador avança de 10 em 10 pt; pode escrever qualquer valor até 200 pt."
           }
         },
         "ru" : {
@@ -20949,6 +21957,12 @@
             "value" : "Com vários monitores, pressionar o atalho de novo leva a janela para o mesmo ponto da próxima tela, e assim por diante até dar a volta."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com vários monitores, premir de novo o mesmo atalho de disposição leva a janela para o mesmo sítio do ecrã seguinte e, se continuar a premir, percorre todos os ecrãs e volta ao primeiro."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21071,6 +22085,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Com o painel aberto, você pode organizar uma janela após a outra. Pressione Esc para fechá-lo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com o painel aberto, pode ajustar uma janela atrás da outra. Prima Esc para o fechar."
           }
         },
         "ru" : {
@@ -21197,6 +22217,12 @@
             "value" : "Não é possível salvar neste local. Talvez você não tenha permissão ou o local seja somente leitura. Escolha outro local."
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não é possível guardar neste local. Pode não ter permissão ou o local pode ser só de leitura. Escolha outro local."
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21316,6 +22342,12 @@
           }
         },
         "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· Global"
+          }
+        },
+        "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "· Global"
@@ -21443,6 +22475,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“Abrir o painel sempre com esta grade” está ativado em Ajustes ▸ Grade, então a grade não pode ser alterada aqui."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Abrir sempre o painel com esta grelha” está ativado em Definições ▸ Grelha, por isso a grelha não pode ser alterada aqui."
           }
         },
         "ru" : {

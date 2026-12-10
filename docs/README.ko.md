@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://waffle.hobbyworker.me/ko/">웹사이트</a> · <a href="https://hobbyworker.me/ko/projects/waffle/">블로그</a> · <a href="mailto:support@hobbyworker.me">문의</a></p>
 
-<p align="center"><a href="../README.md">English</a> · <b>한국어</b> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <b>한국어</b> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 와플은 격자로 창을 정리하는 macOS 메뉴바 앱입니다. 단축키로 격자를 띄우고 칸을 고르면
 앞 창이 그 영역에 정확히 맞춰지고, 자주 쓰는 배치는 단축키 하나에 저장해 둘 수 있습니다.
@@ -34,7 +34,7 @@
   갑니다
 - **불투명도** — 격자와 그 바깥을 따로 정합니다
 - **설정 내보내기 · 가져오기 · 초기화** (배치 목록과 단축키 포함)
-- 메뉴바 앱, 로그인 시 자동 실행, Dock 아이콘 선택, 라이트·다크, 21개 언어
+- 메뉴바 앱, 로그인 시 자동 실행, Dock 아이콘 선택, 라이트·다크, 22개 언어
 
 ## macOS와 Windows
 

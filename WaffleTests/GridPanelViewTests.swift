@@ -11,7 +11,8 @@ struct GridPanelViewTests {
         NSHostingView(rootView: GridPanelView(model: model, actions: .init(
             dragStarted: {}, selectionChanged: { _ in }, commit: { _ in }, gridChanged: { _ in },
             toggleGridControls: {}, keepsPanelOpenChanged: { _ in },
-            showsResizePreviewChanged: { _ in }, openSettings: {}, close: {})))
+            showsResizePreviewChanged: { _ in }, openSettings: {}, close: {}, closeNotice: {},
+            openPane: {}), extraFeature: nil))
     }
 
     @Test

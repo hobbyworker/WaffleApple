@@ -15,11 +15,12 @@ struct GridPanelControllerTests {
         var previews: [CGRect] = []
         var dismissals = 0
         var settingsShown = 0
+        var fits = 0
         func present(centredOn area: CGRect) { isVisible = true; presented.append(area) }
         func move(centredOn area: CGRect) { presented.append(area) }
         func dismiss() { isVisible = false; dismissals += 1 }
         func redrawShadow() {}
-        func fitToContent() {}
+        func fitToContent() { fits += 1 }
         func fold(_ change: () -> Void) { change() }
         func showPreview(_ frame: CGRect) { previews.append(frame) }
         func hidePreview() {}
@@ -31,9 +32,28 @@ struct GridPanelControllerTests {
         var now = Date(timeIntervalSince1970: 0)
     }
 
+    /// What the app holds for as long as it runs — the hotkeys hold their coordinator only weakly.
+    final class Held {
+        var hotkeys: HotkeyCoordinator?
+    }
+
     final class Beeps: FailureFeedback {
         var count = 0
         func sayNo() { count += 1 }
+    }
+
+    /// What hears of each window placed from outside the repository — counted, with the answer a test sets.
+    final class Notices: PanelNoticeSource {
+        var placements = 0
+        /// Whether a window placed brings the panel a notice.
+        var brings = false
+        /// Whether a notice still waiting is wanted when the panel opens.
+        var wanted = true
+        func placed() -> Bool {
+            placements += 1
+            return brings
+        }
+        func stillWanted() -> Bool { wanted }
     }
 
     private let store = FakeSettings()
@@ -42,23 +62,33 @@ struct GridPanelControllerTests {
     private let beeps = Beeps()
     private let permission = FakePermission()
     private let clock = Clock()
+    private let notices = Notices()
+    private let hotkeys = FakeHotkeys()
+    private let held = Held()
 
-    private func makePanel(on screen: DisplayScreen = SampleScreens.primary) -> GridPanelController {
+    /// `layouts`: the layout shortcuts there are — their global hotkeys are installed, as the app does.
+    private func makePanel(on screen: DisplayScreen = SampleScreens.primary,
+                           layouts: [LayoutShortcut] = []) -> GridPanelController {
         permission.trusted = true
         let settings = GridSettings(store: store)
         let screens = FakeScreens(screen)
         let accessibility = AccessibilityMonitor(access: AccessibilityAccess(permission: permission), ticks: { _, _ in {} })
-        let shortcuts = LayoutShortcuts(repository: FakeLayouts(), hotkeys: FakeHotkeys(), settings: settings,
+        let shortcuts = LayoutShortcuts(repository: FakeLayouts(layouts), hotkeys: hotkeys, settings: settings,
                                         newID: UUID.init)
+        let notice = PanelNotice(source: notices)
         let runner = LayoutRunner(applyLayout: ApplyLayoutShortcutUseCase(windows: windows, screens: screens,
                                                                           settings: settings),
-                                  accessibility: accessibility, feedback: beeps)
+                                  accessibility: accessibility, feedback: beeps, placements: notice)
         let panel = GridPanelController(placeWindow: PlaceWindowUseCase(windows: windows, screens: screens,
                                                                         settings: settings),
                                         settings: settings, layouts: shortcuts, runner: runner,
-                                        accessibility: accessibility, feedback: beeps, iconSide: 18,
+                                        accessibility: accessibility, feedback: beeps, notice: notice, iconSide: 18,
                                         now: { [clock] in clock.now })
         panel.presenter = presenter
+        let coordinator = HotkeyCoordinator(panel: panel, runner: runner,
+                                            hotkeys: GlobalHotkeys(hotkeys: hotkeys, layouts: shortcuts))
+        coordinator.install()
+        held.hotkeys = coordinator
         return panel
     }
 
@@ -263,5 +293,129 @@ struct GridPanelControllerTests {
         #expect(model.keepsPanelOpen == GridSettings.Default.keepsPanelOpen)
         #expect(model.showsResizePreview == GridSettings.Default.showsResizePreview)
         #expect(model.grid == GridDimensions(columns: GridSettings.Default.columns, rows: GridSettings.Default.rows))
+    }
+
+    // MARK: - 창을 놓았다는 것 · 패널의 알림
+
+    /// 패널이 창을 놓을 때마다 그 일이 전해진다(밖에서 온 것이 듣는다). 움직이지 않은 창은 전하지 않는다.
+    @Test
+    func aWindowPlacedIsToldAndOneThatWontMoveIsNot() {
+        let panel = makePanel()
+        panel.show()
+        panel.commit(CellArea(column: 0, row: 0, columnSpan: 3, rowSpan: 6))
+        #expect(notices.placements == 1)
+        windows.frame = nil
+        panel.commit(CellArea(column: 0, row: 0, columnSpan: 1, rowSpan: 1))
+        #expect(notices.placements == 1 && beeps.count == 1)
+    }
+
+    /// 배치 단축키가 창을 놓아도 전해진다 — 패널이 닫혀 있어도.
+    @Test
+    func aLayoutShortcutThatPlacesIsTold() {
+        let layout = LayoutShortcut(id: UUID(), name: "왼쪽 절반", grid: GridSize(columns: 2, rows: 1),
+                                    area: GridArea(column: 0, row: 0, columnSpan: 1, rowSpan: 1),
+                                    isEnabled: true, isGlobal: true)
+        _ = makePanel(layouts: [layout])
+        hotkeys.press(.layout(layout.id))
+        #expect(windows.frame == CGRect(x: 0, y: 25, width: 960, height: 1055))
+        #expect(notices.placements == 1)
+    }
+
+    /// 놓은 일이 알림을 가져오면 그 알림은 다음에 여는 패널을 기다린다 — 열려 있는 패널에는 붙지 않고, 닫았다 열면 아래에 붙는다.
+    @Test
+    func aNoticeWaitsForThePanelsNextOpening() {
+        store.set(true, for: .keepsPanelOpen)
+        notices.brings = true
+        let panel = makePanel()
+        panel.show()
+        panel.commit(CellArea(column: 0, row: 0, columnSpan: 3, rowSpan: 6))
+        #expect(panel.isVisible && !panel.model.showsNotice)
+        panel.dismiss()
+        notices.brings = false
+        panel.show()
+        #expect(panel.model.showsNotice)
+    }
+
+    /// 패널이 닫히면 그 알림은 끝난다 — 다시 열어도 붙지 않는다.
+    @Test
+    func theNoticeIsOverWhenThePanelCloses() {
+        store.set(false, for: .keepsPanelOpen)
+        notices.brings = true
+        let panel = makePanel()
+        panel.show()
+        panel.commit(CellArea(column: 0, row: 0, columnSpan: 3, rowSpan: 6))   // 열어 두지 않은 패널은 놓은 뒤 닫힌다
+        notices.brings = false
+        panel.show()
+        #expect(panel.model.showsNotice)
+        panel.dismiss()
+        #expect(!panel.model.showsNotice)
+        clock.now += 1
+        panel.toggle()
+        #expect(panel.isVisible && !panel.model.showsNotice)
+    }
+
+    /// 알림의 닫기는 알림만 내린다 — 패널은 남고 남은 것에 맞춰 줄어든다. 다시 열어도 붙지 않는다.
+    @Test
+    func closingTheNoticeLeavesThePanelOpen() {
+        notices.brings = true
+        let panel = makePanel()
+        panel.show()
+        panel.commit(CellArea(column: 0, row: 0, columnSpan: 3, rowSpan: 6))
+        panel.dismiss()
+        notices.brings = false
+        panel.show()
+        panel.closeNotice()
+        #expect(panel.isVisible && !panel.model.showsNotice && presenter.fits == 1)
+        panel.closeNotice()
+        #expect(presenter.fits == 1)
+        panel.dismiss()
+        panel.show()
+        #expect(!panel.model.showsNotice)
+    }
+
+    /// 기다리던 알림이 패널이 열릴 때 더는 원하지 않는 것이면(그사이 스위치를 껐다) 붙지 않고 버려진다 — 다시 켜도 돌아오지 않는다.
+    @Test
+    func aNoticeNoLongerWantedIsDroppedWhenThePanelOpens() {
+        notices.brings = true
+        let panel = makePanel()
+        panel.show()
+        panel.commit(CellArea(column: 0, row: 0, columnSpan: 3, rowSpan: 6))
+        panel.dismiss()
+        notices.brings = false
+        notices.wanted = false
+        panel.show()
+        #expect(panel.isVisible && !panel.model.showsNotice)
+        notices.wanted = true
+        panel.dismiss()
+        clock.now += 1
+        panel.show()
+        #expect(!panel.model.showsNotice)
+    }
+
+    /// 패널에서 설정 창의 탭을 부르면(톱니 옆의 단추 · 알림의 단추) 톱니와 같다 — 설정 창이 뜨고, 열어 두지 않은 패널은 닫히고,
+    /// 열어 둔 패널은 그대로다.
+    @Test
+    func aPaneAskedForDoesAsTheGearDoes() {
+        store.set(false, for: .keepsPanelOpen)
+        let panel = makePanel()
+        panel.show()
+        panel.openPane()
+        #expect(presenter.settingsShown == 1 && !panel.isVisible)
+
+        store.set(true, for: .keepsPanelOpen)
+        panel.show()
+        panel.openPane()
+        #expect(presenter.settingsShown == 2 && panel.isVisible)
+    }
+
+    /// 아무것도 알림을 가져오지 않았으면 패널에 알림이 없다.
+    @Test
+    func withNothingBroughtThePanelShowsNoNotice() {
+        let panel = makePanel()
+        panel.show()
+        panel.commit(CellArea(column: 0, row: 0, columnSpan: 3, rowSpan: 6))
+        panel.dismiss()
+        panel.show()
+        #expect(notices.placements == 1 && !panel.model.showsNotice)
     }
 }

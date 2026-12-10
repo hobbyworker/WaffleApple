@@ -2,9 +2,9 @@
 //  GridPanelView.swift
 //  Waffle — Views / Panel
 //
-//  The grid panel's content: which window it's for, the grid, and the grid size.
-//  Everything that happens is handed to `GridPanelController` through `Actions`;
-//  what it shows is `GridPanelModel`.
+//  The grid panel's content: which window it's for, the grid, the grid size, and a notice from
+//  outside the repository at its foot while the model says so. Everything that happens is handed
+//  to `GridPanelController` through `Actions`; what it shows is `GridPanelModel`.
 //
 
 import AppKit
@@ -22,21 +22,40 @@ struct GridPanelView: View {
         var showsResizePreviewChanged: (Bool) -> Void
         var openSettings: () -> Void
         var close: () -> Void
+        /// The notice's own close.
+        var closeNotice: () -> Void
+        /// A pane of Settings asked for from the panel — the notice's action, the feature's button.
+        var openPane: () -> Void
         /// Before each drag step — see `GridSelectionView.beforeDragStep`.
         var beforeDragStep: () -> Void = {}
     }
 
     @Bindable var model: GridPanelModel
     let actions: Actions
+    /// A feature from outside this repository, as this build has it — the notice at the foot is its.
+    let extraFeature: (any ExtraFeature)?
+
+    /// The pane Settings shows — the screen's own, written before Settings comes up on a pane the
+    /// notice asks for, as the app menu's About item does.
+    @AppStorage(PreferenceTab.storageKey) private var settingsPane: String?
 
     /// Whether the pointer is on the close button — the only time the Esc hint shows.
     @State private var isPointingAtClose = false
     /// The same for the gear under the grid.
     @State private var isPointingAtGear = false
+    /// The same for the feature's button beside the gear.
+    @State private var isPointingAtExtra = false
 
-    /// Narrower than this and the gear's hint would run into the centred handle, so the
-    /// hint is left out. A rotated display is where the panel gets this narrow.
-    private static let hintNeedsWidth: CGFloat = 280
+    /// The least room between the hint beside the gear and the centred handle; with less —
+    /// a long language's words, a panel on a rotated display — the hint is left out.
+    private static let hintGap: CGFloat = 8
+    /// The centred handle's width and the buttons' at the line's end — measured, so the hint
+    /// shows only where it fits between them.
+    @State private var handleWidth: CGFloat = 0
+    @State private var buttonsWidth: CGFloat = 0
+    /// The notice at the foot is never narrower than this — its words and buttons share one line. On a
+    /// rotated display the panel grows wider than the grid while it shows one.
+    private static let noticeMinWidth: CGFloat = 320
     /// macOS's Reduce Motion — the only thing that turns the panel's fades off.
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -48,6 +67,10 @@ struct GridPanelView: View {
             grid(gridSize)
             gridControls(width: gridSize.width)
                 .opacity(model.backgroundOpacity)
+            if model.showsNotice, let extraFeature {
+                notice(from: extraFeature, width: max(gridSize.width, Self.noticeMinWidth))
+                    .opacity(model.backgroundOpacity)
+            }
         }
         .padding(16)
         // Pinned to the top and free to shrink, so the window can grow and shrink
@@ -152,57 +175,91 @@ struct GridPanelView: View {
     private func gridControls(width: CGFloat) -> some View {
         VStack(spacing: 8) {
             // The handle stays centred; the gear rides the same line at the trailing
-            // edge, under the header's close button. Laid over the handle rather than
-            // beside it, so the handle doesn't shift when the gear comes and goes.
-            ZStack {
-                Button(action: actions.toggleGridControls) {
-                    HStack(spacing: 4) {
-                        Text(verbatim: "\(model.grid.columns)×\(model.grid.rows)")
-                            .monospacedDigit()
-                        Image(systemName: "chevron.down")
-                            .imageScale(.small)
-                            .rotationEffect(.degrees(model.showsGridControls ? 180 : 0))
-                    }
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .contentShape(Rectangle())
+            // edge, under the header's close button. Laid over the handle's line rather
+            // than beside the handle, and taking no room of its own — the buttons are
+            // taller than the handle, and the line would grow and push the handle down
+            // as they come and go.
+            Button(action: actions.toggleGridControls) {
+                HStack(spacing: 4) {
+                    Text(verbatim: "\(model.grid.columns)×\(model.grid.rows)")
+                        .monospacedDigit()
+                    Image(systemName: "chevron.down")
+                        .imageScale(.small)
+                        .rotationEffect(.degrees(model.showsGridControls ? 180 : 0))
                 }
-                .buttonStyle(.borderless)
-                .help(gridControlsHint)
-                .accessibilityLabel("Grid Size")
-                .accessibilityValue(Text(verbatim: "\(model.grid.columns) × \(model.grid.rows)"))
-                .accessibilityHint(gridControlsHint)
-
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .help(gridControlsHint)
+            .accessibilityLabel("Grid Size")
+            .accessibilityValue(Text(verbatim: "\(model.grid.columns) × \(model.grid.rows)"))
+            .accessibilityHint(gridControlsHint)
+            .background(GeometryReader { proxy in
+                Color.clear.preference(key: HandleWidthKey.self, value: proxy.size.width)
+            })
+            .onPreferenceChange(HandleWidthKey.self) { measured in
+                MainActor.assumeIsolated { handleWidth = measured }
+            }
+            .frame(maxWidth: .infinity)
+            .overlay(alignment: .trailing) {
                 if model.showsGridControls {
+                    let extra = extraFeature?.panelButton()
                     HStack(spacing: 6) {
                         // Same as the close button's Esc hint: it fades in beside the
                         // icon while the pointer is on it, and no tooltip repeats it.
-                        // Left out on a narrow panel, where it would reach the handle.
-                        if isPointingAtGear, width >= Self.hintNeedsWidth {
-                            Text("Open Settings")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                                .fixedSize()
-                                .transition(.opacity)
-                                .accessibilityHidden(true)
+                        // The feature's button sits left of the gear; the hint names
+                        // whichever the pointer is on — where it fits beside the handle.
+                        if isPointingAtGear {
+                            hint(Text("Open Settings"), room: hintRoom(width))
+                        } else if isPointingAtExtra, let extra {
+                            hint(Text(verbatim: extra.name), room: hintRoom(width))
                         }
-                        Button(action: actions.openSettings) {
-                            // Filled, like the header's `xmark.circle.fill`: a body of
-                            // colour reads over a busy screen where an outline washes
-                            // out. Same `.secondary` as the ✕, so the two sit on the
-                            // same vertical line at the same weight.
-                            Image(systemName: "gearshape.fill")
-                                .imageScale(.medium)
-                                .foregroundStyle(.secondary)
-                        }
-                        .buttonStyle(.borderless)
-                        .accessibilityLabel("Open Settings")
-                        .onHover { pointing in
-                            guard !reduceMotion else {
-                                isPointingAtGear = pointing
-                                return
+                        HStack(spacing: 6) {
+                            if let extra {
+                                Button {
+                                    settingsPane = extra.pane
+                                    actions.openPane()
+                                } label: {
+                                    Image(systemName: extra.symbol)
+                                        .imageScale(.medium)
+                                        .foregroundStyle(.secondary)
+                                }
+                                .buttonStyle(.borderless)
+                                .accessibilityLabel(Text(verbatim: extra.name))
+                                .onHover { pointing in
+                                    guard !reduceMotion else {
+                                        isPointingAtExtra = pointing
+                                        return
+                                    }
+                                    withAnimation(.easeInOut(duration: 0.15)) { isPointingAtExtra = pointing }
+                                }
                             }
-                            withAnimation(.easeInOut(duration: 0.15)) { isPointingAtGear = pointing }
+                            Button(action: actions.openSettings) {
+                                // Filled, like the header's `xmark.circle.fill`: a body of
+                                // colour reads over a busy screen where an outline washes
+                                // out. Same `.secondary` as the ✕, so the two sit on the
+                                // same vertical line at the same weight.
+                                Image(systemName: "gearshape.fill")
+                                    .imageScale(.medium)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .buttonStyle(.borderless)
+                            .accessibilityLabel("Open Settings")
+                            .onHover { pointing in
+                                guard !reduceMotion else {
+                                    isPointingAtGear = pointing
+                                    return
+                                }
+                                withAnimation(.easeInOut(duration: 0.15)) { isPointingAtGear = pointing }
+                            }
+                        }
+                        .background(GeometryReader { proxy in
+                            Color.clear.preference(key: ButtonsWidthKey.self, value: proxy.size.width)
+                        })
+                        .onPreferenceChange(ButtonsWidthKey.self) { measured in
+                            MainActor.assumeIsolated { buttonsWidth = measured }
                         }
                     }
                     // Fills the row so the icon lands on the trailing edge — the same
@@ -257,6 +314,39 @@ struct GridPanelView: View {
         }
     }
 
+    /// The feature's notice under a divider. A pane it asks for brings Settings up on that pane, as
+    /// the gear does.
+    private func notice(from feature: any ExtraFeature, width: CGFloat) -> some View {
+        VStack(spacing: 10) {
+            Divider()
+            feature.panelNotice(openPane: { pane in
+                settingsPane = pane
+                actions.openPane()
+            }, close: { actions.closeNotice() })
+        }
+        .frame(width: width)
+        .transition(.opacity)
+    }
+
+    /// Room for the hint left of the buttons: from the handle's end, with `hintGap` to spare.
+    private func hintRoom(_ width: CGFloat) -> CGFloat {
+        (width - handleWidth) / 2 - buttonsWidth - 6 - Self.hintGap
+    }
+
+    /// The hint beside the buttons — shown only when it fits in `room`.
+    private func hint(_ text: Text, room: CGFloat) -> some View {
+        ViewThatFits(in: .horizontal) {
+            text
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize()
+            Color.clear.frame(width: 0, height: 0)
+        }
+        .frame(maxWidth: max(0, room), alignment: .trailing)
+        .transition(.opacity)
+        .accessibilityHidden(true)
+    }
+
     private var gridControlsHint: LocalizedStringKey {
         model.showsGridControls ? "Hide Columns and Rows" : "Show Columns and Rows"
     }
@@ -278,6 +368,24 @@ struct GridPanelView: View {
                     : GridDimensions(columns: model.grid.columns, rows: value)
                 actions.gridChanged(grid)
             })
+    }
+}
+
+/// A width measured in the panel — the centred handle's, the buttons' at the line's end.
+/// `nonisolated` because `PreferenceKey`'s requirements are.
+private nonisolated struct HandleWidthKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = max(value, nextValue())
+    }
+}
+
+private nonisolated struct ButtonsWidthKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = max(value, nextValue())
     }
 }
 

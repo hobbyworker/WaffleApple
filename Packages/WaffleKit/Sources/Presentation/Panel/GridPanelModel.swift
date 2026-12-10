@@ -2,7 +2,7 @@
 //  GridPanelModel.swift
 //  WaffleKit — Presentation / Panel
 //
-//  What the grid panel shows: which window it's for, the grid, and the grid size.
+//  What the grid panel shows: which window it's for, the grid, the grid size, and a notice at its foot.
 //  `GridPanelController` sets it; the screen draws it, and writes back only what belongs
 //  to a drag — the area being dragged out.
 //
@@ -42,6 +42,9 @@ public final class GridPanelModel {
     /// The two panel switches the folded controls offer as well as Settings ▸ Grid.
     public var keepsPanelOpen = GridSettings.Default.keepsPanelOpen
     public var showsResizePreview = GridSettings.Default.showsResizePreview
+    /// A notice from outside the repository sits at the panel's foot — from the opening it waited for
+    /// until the panel closes or the notice is closed (`PanelNotice`).
+    public var showsNotice = false
 
     public init() {}
 

@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://waffle.hobbyworker.me/hi/">वेबसाइट</a> · <a href="https://hobbyworker.me/en/projects/waffle/">ब्लॉग</a> · <a href="mailto:support@hobbyworker.me">संपर्क</a></p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <b>हिन्दी</b> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <b>हिन्दी</b> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Waffle एक macOS मेनू बार ऐप है, जो विंडो को ग्रिड पर व्यवस्थित करता है। शॉर्टकट से ग्रिड खोलें और सेल चुनें — सबसे आगे
 वाली विंडो ठीक उसी हिस्से में फ़िट हो जाएगी। जिन लेआउट का आप अक्सर इस्तेमाल करते हैं, उन्हें एक-एक शॉर्टकट पर सेव करके
@@ -35,7 +35,7 @@ Waffle एक macOS मेनू बार ऐप है, जो विंडो
 - **बंद करने तक पैनल खुला रखें** और एक-एक करके विंडो फ़िट करते जाएँ; पैनल सबसे आगे वाली विंडो के साथ-साथ चलता है
 - **अपारदर्शिता** — ग्रिड और उसके आसपास के हिस्से के लिए अलग-अलग तय होती है
 - **सेटिंग एक्सपोर्ट, इंपोर्ट और रीसेट करें**, लेआउट की सूची और शॉर्टकट समेत
-- मेनू बार ऐप, लॉगइन पर अपने-आप खुलना, वैकल्पिक Dock आइकॉन, लाइट और डार्क, 21 भाषाएँ
+- मेनू बार ऐप, लॉगइन पर अपने-आप खुलना, वैकल्पिक Dock आइकॉन, लाइट और डार्क, 22 भाषाएँ
 
 ## macOS और Windows
 

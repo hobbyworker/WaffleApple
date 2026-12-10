@@ -21,16 +21,22 @@ public enum Sites {
     /// simply lands on English.
     ///
     /// The URL takes the lowercased form (`zh-Hans` → `/zh-hans/`), which is what
-    /// the site publishes.
+    /// the site publishes — except where `siteSegments` names another.
     private static let siteLanguages: Set<String> = [
-        "ko", "ja", "zh-Hans", "zh-Hant", "es", "es-419", "pt-BR", "fr", "de",
+        "ko", "ja", "zh-Hans", "zh-Hant", "es", "es-419", "pt-PT", "pt-BR", "fr", "de",
         "it", "nl", "pl", "ru", "sv", "tr", "id", "vi", "th", "hi", "ar",
     ]
+
+    /// The site's path for a language that isn't its code lowercased: the site publishes
+    /// Portugal's Portuguese as plain `pt` (Brazil's is `pt-br`), so `pt-PT` would be a 404.
+    private static let siteSegments: [String: String] = ["pt-PT": "pt"]
 
     /// nil when the build names no site (`host` empty).
     public static func url(path: String, language: String?, host: String) -> URL? {
         guard !host.isEmpty else { return nil }
-        let prefix = language.flatMap { siteLanguages.contains($0) ? "/\($0.lowercased())" : nil } ?? ""
+        let prefix = language.flatMap { code in
+            siteLanguages.contains(code) ? "/" + (siteSegments[code] ?? code.lowercased()) : nil
+        } ?? ""
         return URL(string: host + prefix + path)
     }
 }
