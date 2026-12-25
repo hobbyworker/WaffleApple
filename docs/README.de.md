@@ -52,13 +52,14 @@ Waffle läuft unter macOS und Windows. Jede Ausgabe ist eigens für ihr System g
 
 ## Download
 
-Lade das DMG unter [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest) herunter, öffne es und zieh **Waffle.app** in den Ordner „Programme“. Beim ersten Start führt dich die App durch das Aktivieren der Berechtigung „Bedienungshilfen“ (ab macOS 27 „Gerätesteuerung und Datenzugriff“). Die App hält sich selbst aktuell.
+Lade das DMG unter [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest) herunter, öffne es und zieh **Waffle.app** in den Ordner „Programme“. Beim ersten Start führt dich die App durch das Aktivieren der Berechtigung „Bedienungshilfen“ (ab macOS 27 „Gerätesteuerung und Datenzugriff“, ab 27.3 „Umgehen von Schutzfunktionen für System und Apps“). Die App hält sich selbst aktuell.
 
 ## Voraussetzungen
 
 - macOS 14.0 (Sonoma) oder neuer, Apple Silicon und Intel
 - Die Berechtigung **Bedienungshilfen** ist erforderlich; ab macOS 27 heißt dieselbe Berechtigung
-  **Gerätesteuerung und Datenzugriff**. macOS erlaubt nur Apps mit dieser Berechtigung, die Fenster
+  **Gerätesteuerung und Datenzugriff**, ab 27.3
+  **Umgehen von Schutzfunktionen für System und Apps**. macOS erlaubt nur Apps mit dieser Berechtigung, die Fenster
   anderer Apps zu bewegen und ihre Größe zu ändern. Die App liest und ändert ausschließlich Position
   und Größe von Fenstern
 

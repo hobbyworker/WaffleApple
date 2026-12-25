@@ -52,13 +52,14 @@ Waffle działa w systemach macOS i Windows. Każda edycja powstała osobno dla s
 
 ## Pobieranie
 
-Pobierz plik DMG z [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest), otwórz go i przeciągnij **Waffle.app** do folderu Aplikacje. Przy pierwszym uruchomieniu aplikacja przeprowadzi Cię przez włączenie uprawnienia Dostępność (od macOS 27: Sterowanie urządzeniami i dostęp do danych). Aplikacja sama się uaktualnia.
+Pobierz plik DMG z [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest), otwórz go i przeciągnij **Waffle.app** do folderu Aplikacje. Przy pierwszym uruchomieniu aplikacja przeprowadzi Cię przez włączenie uprawnienia Dostępność (od macOS 27: Sterowanie urządzeniami i dostęp do danych, od wersji 27.3: Obejście ochrony systemowej i aplikacji). Aplikacja sama się uaktualnia.
 
 ## Wymagania
 
 - macOS 14.0 (Sonoma) lub nowszy, Apple Silicon i Intel
 - Wymagane jest uprawnienie **Dostępność**; od macOS 27 to samo uprawnienie nazywa się
-  **Sterowanie urządzeniami i dostęp do danych**. macOS pozwala przenosić okna innych aplikacji i
+  **Sterowanie urządzeniami i dostęp do danych**, a od wersji 27.3
+  **Obejście ochrony systemowej i aplikacji**. macOS pozwala przenosić okna innych aplikacji i
   zmieniać ich rozmiar tylko aplikacjom, które mają to uprawnienie. Aplikacja odczytuje i zmienia
   wyłącznie położenie i rozmiar okien
 

@@ -48,13 +48,13 @@ Waffle chạy trên macOS và Windows. Mỗi bản được làm riêng cho hệ
 
 ## Tải về
 
-Tải tệp DMG từ [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest), mở ra rồi kéo **Waffle.app** vào thư mục Applications. Lần mở đầu tiên, ứng dụng sẽ hướng dẫn bạn bật quyền Trợ năng (từ macOS 27 có tên Điều khiển thiết bị và truy cập dữ liệu). Ứng dụng tự cập nhật.
+Tải tệp DMG từ [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest), mở ra rồi kéo **Waffle.app** vào thư mục Applications. Lần mở đầu tiên, ứng dụng sẽ hướng dẫn bạn bật quyền Trợ năng (từ macOS 27 có tên Điều khiển thiết bị và truy cập dữ liệu, từ 27.3 có tên Ghi đè biện pháp bảo vệ hệ thống & ứng dụng). Ứng dụng tự cập nhật.
 
 ## Yêu cầu
 
 - macOS 14.0 (Sonoma) trở lên, Apple Silicon và Intel
-- Cần quyền **Trợ năng**. Từ macOS 27, quyền này có tên **Điều khiển thiết bị và truy cập dữ liệu**. macOS chỉ
-  cho phép những ứng dụng có quyền này di chuyển và đổi kích thước cửa sổ của ứng dụng khác. Ứng dụng chỉ đọc và
+- Cần quyền **Trợ năng**. Từ macOS 27, quyền này có tên **Điều khiển thiết bị và truy cập dữ liệu**, và từ
+  27.3 có tên **Ghi đè biện pháp bảo vệ hệ thống & ứng dụng**. macOS chỉ cho phép những ứng dụng có quyền này di chuyển và đổi kích thước cửa sổ của ứng dụng khác. Ứng dụng chỉ đọc và
   thay đổi vị trí, kích thước của cửa sổ
 
 ## Build

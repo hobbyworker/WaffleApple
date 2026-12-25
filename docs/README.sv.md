@@ -51,13 +51,14 @@ Waffle finns för macOS och Windows. Varje utgåva är byggd separat för sitt s
 
 ## Hämta
 
-Hämta DMG-filen från [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest), öppna den och dra **Waffle.app** till mappen Appar. Vid första starten guidar appen dig genom att slå på behörigheten Hjälpmedel (från macOS 27 Enhetskontroll och dataåtkomst). Appen uppdaterar sig själv.
+Hämta DMG-filen från [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest), öppna den och dra **Waffle.app** till mappen Appar. Vid första starten guidar appen dig genom att slå på behörigheten Hjälpmedel (från macOS 27 Enhetskontroll och dataåtkomst, från 27.3 Förbigå skydd för system och appar). Appen uppdaterar sig själv.
 
 ## Krav
 
 - macOS 14.0 (Sonoma) eller senare, Apple Silicon och Intel
 - Behörigheten **Hjälpmedel** krävs; från och med macOS 27 heter samma behörighet
-  **Enhetskontroll och dataåtkomst**. macOS låter bara appar med den behörigheten flytta och ändra
+  **Enhetskontroll och dataåtkomst** och från och med 27.3
+  **Förbigå skydd för system och appar**. macOS låter bara appar med den behörigheten flytta och ändra
   storlek på andra appars fönster. Appen läser och ändrar bara fönstrens position och storlek
 
 ## Bygga

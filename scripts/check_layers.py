@@ -64,6 +64,10 @@ HELD = re.compile(
 UNTYPED_FAILURE = re.compile(
     r"\b(?:re)?throws\b(?!\s*\()|\bthrows\(\s*(?:any\s+)?Error\s*\)|\bany\s+Error\b|,\s*Error\s*>|(?:->|:)\s*Error\?")
 STRING_START = re.compile(r'(#*)("""|")')
+GROUP = re.compile(r"\bGroup[ \t]*\{")
+MODIFIER = re.compile(r"\s*\.(\w+)")
+# What a call goes on with: its parentheses, a trailing closure, a labeled one after it.
+ARGUMENT = re.compile(r"[ \t]*(?:\w+[ \t]*:[ \t]*)?(?=[({])")
 # Folders a build or a package manager fills: never sources.
 BUILT = {".build", ".swiftpm", "build", "DerivedData", "SourcePackages", "checkouts", "xcuserdata", "node_modules",
          "bin", "obj"}
@@ -148,6 +152,49 @@ def code_of(source):
 
     code(0, False)
     return "".join(out)
+
+
+def closing(code, opened):
+    """The index after the bracket that closes the one at `opened`."""
+    depth = 0
+    for i in range(opened, len(code)):
+        depth += (code[i] in "([{") - (code[i] in ")]}")
+        if depth == 0:
+            return i + 1
+    return len(code)
+
+
+def may_build_nothing(body):
+    """A view builder's body made of nothing but `if`s, none ending in an `else` that draws."""
+    i = 0
+    while start := re.compile(r"\s*if\b").match(body, i):
+        i = start.end()
+        while i < len(body) and body[i] != "{":
+            i = closing(body, i) if body[i] in "([" else i + 1
+        i = closing(body, i)
+        if other := re.compile(r"\s*else\s*(?=(\{|if\b))").match(body, i):
+            i = other.end()
+            if other.group(1) == "{":
+                end = closing(body, i)
+                if body[i + 1:end - 1].strip() != "EmptyView()":
+                    return False
+                i = end
+    return bool(body.strip()) and not body[i:].strip()
+
+
+def loads_on_nothing(code):
+    """Where a .task or an .onAppear hangs on a Group that may build nothing — SwiftUI gives a Group's modifiers to its
+    children, so with none of them the work that would fill the screen never runs."""
+    for group in GROUP.finditer(code):
+        i = closing(code, group.end() - 1)
+        if not may_build_nothing(code[group.end():i - 1]):
+            continue
+        while modifier := MODIFIER.match(code, i):
+            if modifier.group(1) in ("task", "onAppear"):
+                yield modifier.start(1)
+            i = modifier.end()
+            while argument := ARGUMENT.match(code, i):
+                i = closing(code, argument.end())
 
 
 def written_as(line):
@@ -615,6 +662,11 @@ class Checker:
                 for number, line, match in self.lines(path, named):
                     self.report(path, number, line, "screens.shell-types",
                                 f"uses {match.group(0)}, declared in the app shell — {described['screens.shell-types']}")
+        for path in self.files_of("screens"):
+            code = self.code(path)
+            for at in loads_on_nothing(code):
+                number = code.count("\n", 0, at) + 1
+                self.report(path, number, self.source[path][number - 1], "screens.empty-group", described["screens.empty-group"])
 
     def check_state(self):
         described = self.rules["computed"]
@@ -843,6 +895,15 @@ def self_test():
         failed.append(f"an edition's words read as {found}")
     if [name_says(["Kit"], name) for name in ("Licenses-Kit.md", "kit.txt", "kits.png", "KitView.swift")] != ["Kit", "kit", None, "Kit"]:
         failed.append("an edition's words in a file's name read wrong")
+    groups = [("Group { if let a { Text(a) } }.navigationTitle(t).task { go() }", 1),
+              ("Group {\n if a { Form { x } } else if b, c.contains(where: { $0 }) { y }\n}\n.sheet(isPresented: $s) { z } onDismiss: { w }\n.onAppear { go() }", 1),
+              ("Group { if a { x } else { EmptyView() } }.task(id: q) { go() }.task { go() }", 2),
+              ("Group { if a { x } else { ProgressView() } }.task { go() }", 0), ("Group { if a { x }; Text(b) }.task { go() }", 0),
+              ("Group { if a { x } }.padding()", 0), ("VStack { if a { x } }.task { go() }", 0),
+              ("Group { if a { x.task { go() } } }", 0), ("Group { switch a { case .b: x } }.task { go() }", 0)]
+    for source, expected in groups:
+        if len(list(loads_on_nothing(source))) != expected:
+            failed.append(f"work that hangs on an empty Group reads wrong: {source!r}")
     if [name for name in ("README.md", "README.ko.md", "LICENSE", "Licenses-Kit.md", "notice.txt") if PROSE.match(name)] \
             != ["README.md", "README.ko.md", "LICENSE", "notice.txt"]:
         failed.append("a repository's prose is not told from its files")

@@ -1888,7 +1888,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "전역 단축키는 어디서든 먹습니다. 끄면 격자 패널에 포커스가 있을 때만 먹습니다."
+            "value" : "전역 단축키는 어디서든 동작합니다. 끄면 격자 패널에 포커스가 있을 때만 동작합니다."
           }
         },
         "nl" : {
@@ -4559,6 +4559,137 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請按一下「打開隱私權設定」，在隨後出現的列表中開啟 %@。開啟後即可使用，不需要重新啟動。"
+          }
+        }
+      }
+    },
+    "Click Open Privacy Settings, add %@ with the + button below the list that opens, and allow it. You can use it the moment you do — no need to relaunch." : {
+      "comment" : "macOS 27.3 and later, where the app is added to the list instead of switched on. %@ is the app name.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "انقر «فتح إعدادات الخصوصية»، ثم أضف %@ بالزر + أسفل القائمة التي تظهر واسمح له. يمكنك استخدامه فور السماح، دون الحاجة إلى إعادة تشغيل التطبيق."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicke auf „Datenschutzeinstellungen öffnen“, füge %1$@ mit der Taste „+“ unter der Liste hinzu, die sich öffnet, und erlaube den Zugriff. Ab diesem Moment funktioniert %1$@ – ein Neustart ist nicht nötig."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic en “Abrir ajustes de privacidad”, añade %@ con el botón + que hay debajo de la lista que se abre y permítelo. Funciona desde ese mismo momento: no hace falta volver a abrirlo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic en “Abrir configuración de privacidad”, agrega %@ con el botón + que está debajo de la lista que se abre y permítelo. Funciona desde ese mismo momento: no es necesario volver a abrirlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez sur « Ouvrir les réglages de confidentialité », ajoutez %1$@ avec le bouton + situé sous la liste qui s’ouvre, puis autorisez-le. %1$@ fonctionne dès cet instant, sans avoir à le relancer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“गोपनीयता सेटिंग खोलें” पर क्लिक करें, खुलने वाली सूची के नीचे दिए + बटन से %@ जोड़ें और उसे अनुमति दें। अनुमति देते ही यह काम करने लगेगा, ऐप दोबारा शुरू करने की ज़रूरत नहीं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klik “Buka Pengaturan Privasi”, tambahkan %1$@ dengan tombol + di bawah daftar yang muncul, lalu izinkan. Begitu diizinkan, %1$@ langsung bisa dipakai tanpa perlu dijalankan ulang."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai clic su “Apri impostazioni privacy”, aggiungi %@ con il pulsante + sotto l’elenco che si apre e consentilo. Funziona già da quel momento: non serve riaprirlo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「プライバシー設定を開く」をクリックし、表示されたリストの下にある+ボタンで%@を追加して、許可してください。許可した瞬間から使えます。再起動の必要はありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘권한 설정 열기’를 누르면 열리는 목록에서 아래의 + 버튼으로 %@을 더하고 허용해 주세요. 허용하는 순간부터 쓸 수 있고, 다시 실행할 필요는 없습니다."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klik op ‘Open privacyinstellingen’, voeg %1$@ toe met de knop + onder de lijst die verschijnt en sta het toe. Vanaf dat moment werkt %1$@; opnieuw starten is niet nodig."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kliknij „Otwórz ustawienia prywatności”, dodaj %@ przyciskiem + pod listą, która się pojawi, i zezwól na dostęp. Działa od razu — nie trzeba uruchamiać aplikacji ponownie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique em “Abrir Ajustes de Privacidade”, adicione o %@ com o botão + abaixo da lista que abrir e permita-o. Ele já funciona a partir desse momento, sem precisar reabrir o app."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique em “Abrir definições de privacidade”, adicione o %@ com o botão + por baixo da lista que se abre e permita-o. Pode utilizá-lo assim que o fizer, sem ter de o reabrir."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите «Открыть настройки конфиденциальности», добавьте %@ кнопкой «+» под открывшимся списком и разрешите доступ. Всё заработает сразу — перезапускать программу не нужно."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicka på ”Öppna integritetsinställningar”, lägg till %@ med plusknappen (+) under listan som öppnas och tillåt den. Det fungerar direkt — du behöver inte starta om appen."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คลิก “เปิดการตั้งค่าความเป็นส่วนตัว” แล้วเพิ่ม %@ ด้วยปุ่ม + ใต้รายการที่ปรากฏขึ้น จากนั้นอนุญาต ใช้งานได้ทันทีที่อนุญาต ไม่ต้องเริ่มแอปใหม่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Gizlilik Ayarlarını Aç” düğmesine tıklayın, açılan listenin altındaki + düğmesiyle %@’ı ekleyin ve izin verin. İzin verdiğiniz anda kullanabilirsiniz, yeniden başlatmanıza gerek yok."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bấm “Mở cài đặt quyền riêng tư”, thêm %@ bằng nút + bên dưới danh sách hiện ra rồi cho phép. Cho phép xong là dùng được ngay, không cần khởi động lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按“打开隐私设置”，用随后出现的列表下方的 + 按钮添加 %@ 并允许它。允许后即刻可用，无需重新启动。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請按一下「打開隱私權設定」，用隨後出現的列表下方的 + 按鈕加入 %@ 並允許它。允許後即可使用，不需要重新啟動。"
           }
         }
       }
@@ -18875,6 +19006,137 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "支援"
+          }
+        }
+      }
+    },
+    "System & App Protection Override" : {
+      "comment" : "The macOS 27.3 name of the permission. Use Apple's own wording in your language.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تجاوز حماية النظام والتطبيقات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umgehen von Schutzfunktionen für System und Apps"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anulación de las protecciones del sistema y las apps"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anular protección del sistema y de las apps"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignorer les protections du système et des apps"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिस्टम और ऐप सुरक्षा ओवरराइड"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengabaian Perlindungan Sistem & App"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignora protezioni di sistema e app"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システムとアプリの保護の上書き"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시스템 및 앱 보호 기능 오버라이드"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opheffing systeem- en appbeveiliging"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obejście ochrony systemowej i aplikacji"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignorar Proteção do Sistema e dos Apps"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anulação das proteções do sistema e das aplicações"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обход защиты системы и приложений"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Förbigå skydd för system och appar"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การแทนที่การปกป้องของระบบและแอป"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistem ve Uygulama Korumasını Geçersiz Kılma"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghi đè biện pháp bảo vệ hệ thống & ứng dụng"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系统与App保护覆盖"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "覆蓋系統與App防護"
           }
         }
       }

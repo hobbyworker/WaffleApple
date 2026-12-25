@@ -52,13 +52,14 @@ O Waffle funciona no macOS e no Windows. Cada edição foi feita separadamente p
 
 ## Download
 
-Baixe o DMG em [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest), abra-o e arraste o **Waffle.app** para a pasta Aplicativos. Na primeira abertura, o app mostra como ativar a permissão de Acessibilidade (Controle do Dispositivo e Acesso a Dados a partir do macOS 27). O app se atualiza sozinho.
+Baixe o DMG em [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest), abra-o e arraste o **Waffle.app** para a pasta Aplicativos. Na primeira abertura, o app mostra como ativar a permissão de Acessibilidade (Controle do Dispositivo e Acesso a Dados a partir do macOS 27; Ignorar Proteção do Sistema e dos Apps a partir do 27.3). O app se atualiza sozinho.
 
 ## Requisitos
 
 - macOS 14.0 (Sonoma) ou posterior, Apple Silicon e Intel
 - É necessária a permissão de **Acessibilidade**; a partir do macOS 27, a mesma permissão se chama
-  **Controle do Dispositivo e Acesso a Dados**. O macOS só permite mover e redimensionar janelas de
+  **Controle do Dispositivo e Acesso a Dados** e, a partir do 27.3,
+  **Ignorar Proteção do Sistema e dos Apps**. O macOS só permite mover e redimensionar janelas de
   outros apps aos apps que têm essa permissão. O app apenas lê e altera a posição e o tamanho das
   janelas
 

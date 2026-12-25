@@ -52,13 +52,14 @@ Waffle berjalan di macOS dan Windows. Setiap edisi dibuat terpisah untuk sistemn
 
 ## Unduh
 
-Unduh DMG dari [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest), buka, lalu seret **Waffle.app** ke folder Aplikasi. Saat pertama kali dibuka, aplikasi memandu Anda mengaktifkan izin Aksesibilitas (sejak macOS 27 bernama Kontrol Perangkat dan Akses Data). Aplikasi memperbarui dirinya sendiri.
+Unduh DMG dari [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest), buka, lalu seret **Waffle.app** ke folder Aplikasi. Saat pertama kali dibuka, aplikasi memandu Anda mengaktifkan izin Aksesibilitas (sejak macOS 27 bernama Kontrol Perangkat dan Akses Data, sejak 27.3 bernama Pengabaian Perlindungan Sistem & App). Aplikasi memperbarui dirinya sendiri.
 
 ## Persyaratan
 
 - macOS 14.0 (Sonoma) atau lebih baru, Apple Silicon dan Intel
 - Izin **Aksesibilitas** diperlukan — sejak macOS 27, izin yang sama bernama
-  **Kontrol Perangkat dan Akses Data**. macOS hanya mengizinkan aplikasi yang memiliki izin ini
+  **Kontrol Perangkat dan Akses Data**, dan sejak 27.3 bernama
+  **Pengabaian Perlindungan Sistem & App**. macOS hanya mengizinkan aplikasi yang memiliki izin ini
   untuk memindahkan dan mengubah ukuran jendela aplikasi lain. Aplikasi ini hanya membaca dan
   mengubah posisi serta ukuran jendela
 

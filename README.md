@@ -51,15 +51,15 @@ Waffle runs on macOS and Windows. Each edition is built separately for its own s
 
 ## Download
 
-Download the DMG from [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest), open it and drag **Waffle.app** to Applications. On first launch it walks you through turning on the Accessibility permission (Device Control and Data Access from macOS 27 on). The app keeps itself up to date.
+Download the DMG from [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest), open it and drag **Waffle.app** to Applications. On first launch it walks you through turning on the Accessibility permission (Device Control and Data Access from macOS 27 on, System & App Protection Override from 27.3 on). The app keeps itself up to date.
 
 ## Requirements
 
 - macOS 14.0 (Sonoma) or later, Apple Silicon and Intel
 - The **Accessibility** permission — called **Device Control and Data Access**
-  from macOS 27 on. macOS allows moving and resizing other apps' windows only for
-  apps that have it. The app reads and changes where windows are and how big they
-  are, nothing else
+  from macOS 27 on and **System & App Protection Override** from 27.3 on. macOS
+  allows moving and resizing other apps' windows only for apps that have it. The
+  app reads and changes where windows are and how big they are, nothing else
 
 ## Building
 

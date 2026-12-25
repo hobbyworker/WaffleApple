@@ -11,17 +11,29 @@ import SwiftUI
 
 /// What macOS calls this permission, in the words of the Mac it is running on.
 enum AccessibilityPermission {
-    /// macOS 27 renamed the permission in the interface: the Privacy & Security pane,
-    /// the system prompt and the notifications all say "Device Control and Data Access"
-    /// where earlier versions said "Accessibility". Nothing under the surface moved —
+    /// macOS 27 renamed the permission in the interface, and macOS 27.3 renamed it again:
+    /// "Accessibility" until 26, "Device Control and Data Access" from 27.0 to 27.2,
+    /// "System & App Protection Override" from 27.3. Nothing under the surface moved —
     /// `AXIsProcessTrusted()` and the TCC service are unchanged — so this is only about
-    /// showing people the words their own Mac shows them. When the deployment floor reaches
-    /// macOS 27, keep the first name and delete the check.
+    /// showing people the words their own Mac shows them. When the deployment floor passes
+    /// one of these, delete its check and the name before it.
     static var name: String {
-        if #available(macOS 27, *) {
+        if #available(macOS 27.3, *) {
+            String(localized: "System & App Protection Override")
+        } else if #available(macOS 27, *) {
             String(localized: "Device Control and Data Access")
         } else {
             String(localized: "Accessibility")
+        }
+    }
+
+    /// How to allow it in the list the button opens. Until macOS 27.2 the app is already in the
+    /// list with a switch to turn on; from 27.3 there is no switch, and the app is added with +.
+    static func howToAllow(appName: String) -> String {
+        if #available(macOS 27.3, *) {
+            String(localized: "Click Open Privacy Settings, add \(appName) with the + button below the list that opens, and allow it. You can use it the moment you do — no need to relaunch.")
+        } else {
+            String(localized: "Click Open Privacy Settings and turn on \(appName) in the list that opens. You can use it the moment you do — no need to relaunch.")
         }
     }
 }

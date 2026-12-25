@@ -16,6 +16,22 @@ struct HotkeyNamesTests {
         UserDefaults.standard.removeObject(forKey: "KeyboardShortcuts_" + name)
     }
 
+    /// 아무도 쥐지 않은 ⌃⌥⇧⌘F 키 — 시험이 도는 Mac 의 다른 앱이 몇 개를 쥐고 있을 수 있어 어댑터가 아니라 macOS 에 물어 고른다.
+    private static func freeKeys() -> Hotkey? {
+        let modifiers = cmdKey | shiftKey | optionKey | controlKey
+        let keyCodes = [kVK_F19, kVK_F18, kVK_F20, kVK_F17, kVK_F16, kVK_F15, kVK_F14, kVK_F13]
+        let free = keyCodes.first { keyCode in
+            var held: EventHotKeyRef?
+            let status = RegisterEventHotKey(UInt32(keyCode), UInt32(modifiers), EventHotKeyID(signature: 0x5445_5354, id: 2),
+                                             GetEventDispatcherTarget(), OptionBits(kEventHotKeyExclusive), &held)
+            if let held {
+                UnregisterEventHotKey(held)
+            }
+            return status == noErr
+        }
+        return free.map { Hotkey(keyCode: $0, modifiers: modifiers) }
+    }
+
     @Test
     func theSlotsKeepTheNamesEarlierVersionsUsed() throws {
         let id = try #require(UUID(uuidString: "0A1B2C3D-4E5F-4061-8293-A4B5C6D7E8F9"))
@@ -61,9 +77,9 @@ struct HotkeyNamesTests {
     /// 다른 앱이 홀로 쥔 조합은 쓸 수 없다고 읽는다 — 그 조합을 잠깐 홀로 등록해 보면 macOS 가 거절한다. 여기서는 이 시험이 그
     /// 다른 앱처럼 쥔다(다른 프로세스가 쥐어도 같다 — 따로 재 봤다). 아무도 쥐지 않은 조합은 쓸 수 있다.
     @Test
-    func keysAnotherAppHoldsAloneAreNotAvailable() {
+    func keysAnotherAppHoldsAloneAreNotAvailable() throws {
         let hotkeys = KeyboardShortcutsHotkeys()
-        let keys = Hotkey(keyCode: kVK_F19, modifiers: cmdKey | shiftKey | optionKey | controlKey)   // ⌃⌥⇧⌘F19 — no one's
+        let keys = try #require(Self.freeKeys())
         #expect(hotkeys.isAvailable(keys))
         var held: EventHotKeyRef?
         let status = RegisterEventHotKey(UInt32(keys.keyCode), UInt32(keys.modifiers), EventHotKeyID(signature: 0x5445_5354, id: 1),
@@ -83,7 +99,7 @@ struct HotkeyNamesTests {
         let id = try #require(UUID(uuidString: "00000000-0000-4000-8000-0000000000A4"))
         let hotkeys = KeyboardShortcutsHotkeys()
         let slot = ShortcutSlot.layout(id)
-        let keys = Hotkey(keyCode: kVK_F18, modifiers: cmdKey | shiftKey | optionKey | controlKey)   // ⌃⌥⇧⌘F18 — no one's
+        let keys = try #require(Self.freeKeys())
         Self.clear("layout-" + id.uuidString)
         defer {
             hotkeys.stopWatching(slot)

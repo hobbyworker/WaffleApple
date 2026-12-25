@@ -369,6 +369,7 @@
     "ports.by-name": "the presentation calls use cases; it names no port (a protocol declared in the ports folder, or an alias of one)",
     "ports.place": "a protocol the data layer implements is declared in the ports folder",
     "screens.shell-types": "a screen uses no type declared in the app shell — it is handed what it needs",
+    "screens.empty-group": "a .task or .onAppear hangs on a view that is always there (Form, List, VStack …) — on a Group whose content may be empty it never runs, and the screen it would fill stays blank",
     "di.locator": "only the app's main entry asks the composition root, and once; nothing else calls it",
     "layout.app-files": "an app source file is a screen, part of the shell, or the composition root",
     "layout.brand-files": "a source on the distribution side is in a place its architecture.json names: a screens folder, or a layer of a feature it keeps whole",

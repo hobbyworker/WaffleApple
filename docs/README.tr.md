@@ -54,13 +54,14 @@ Waffle, macOS ve Windows’ta çalışır. Her sürüm, aynı özelliklerle kend
 
 ## İndir
 
-DMG dosyasını [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest) sayfasından indirip açın ve **Waffle.app** uygulamasını Uygulamalar klasörüne sürükleyin. İlk açılışta uygulama, Erişilebilirlik iznini (macOS 27’den itibaren Aygıt Denetimi ve Veri Erişimi) açmanız için size yol gösterir. Uygulama kendi kendini günceller.
+DMG dosyasını [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest) sayfasından indirip açın ve **Waffle.app** uygulamasını Uygulamalar klasörüne sürükleyin. İlk açılışta uygulama, Erişilebilirlik iznini (macOS 27’den itibaren Aygıt Denetimi ve Veri Erişimi, 27.3’ten itibaren Sistem ve Uygulama Korumasını Geçersiz Kılma) açmanız için size yol gösterir. Uygulama kendi kendini günceller.
 
 ## Gereksinimler
 
 - macOS 14.0 (Sonoma) veya üzeri, Apple Silicon ve Intel
 - **Erişilebilirlik** izni gerekir; aynı izin macOS 27’den itibaren
-  **Aygıt Denetimi ve Veri Erişimi** adını taşır. macOS, başka uygulamaların pencerelerini taşıma ve
+  **Aygıt Denetimi ve Veri Erişimi**, 27.3’ten itibaren
+  **Sistem ve Uygulama Korumasını Geçersiz Kılma** adını taşır. macOS, başka uygulamaların pencerelerini taşıma ve
   yeniden boyutlandırma olanağını yalnızca bu izne sahip uygulamalara tanır. Uygulama, pencerelerin
   yalnızca konumunu ve boyutunu okur ve değiştirir
 

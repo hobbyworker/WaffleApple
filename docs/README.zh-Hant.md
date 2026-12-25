@@ -42,12 +42,12 @@ Waffle 可在 macOS 和 Windows 上執行。同樣的功能，針對各自的作
 
 ## 下載
 
-從 [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest) 下載 DMG 並打開，把 **Waffle.app** 拖進「應用程式」檔案夾。第一次打開時，App 會引導你開啟「輔助使用」權限（自 macOS 27 起改稱「裝置控制和資料取用」）。App 會自行更新。
+從 [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest) 下載 DMG 並打開，把 **Waffle.app** 拖進「應用程式」檔案夾。第一次打開時，App 會引導你開啟「輔助使用」權限（自 macOS 27 起改稱「裝置控制和資料取用」，自 27.3 起改稱「覆蓋系統與App防護」）。App 會自行更新。
 
 ## 系統需求
 
 - macOS 14.0 (Sonoma) 或以上版本，Apple Silicon 和 Intel
-- 需要**輔助使用**權限。自 macOS 27 起，這項權限改稱**裝置控制和資料取用**。macOS 只允許擁有這項權限的 App 移動其他 App 的視窗和調整視窗大小。本 App 只會讀取和變更視窗的位置與大小
+- 需要**輔助使用**權限。自 macOS 27 起，這項權限改稱**裝置控制和資料取用**，自 27.3 起改稱**覆蓋系統與App防護**。macOS 只允許擁有這項權限的 App 移動其他 App 的視窗和調整視窗大小。本 App 只會讀取和變更視窗的位置與大小
 
 ## 建置
 

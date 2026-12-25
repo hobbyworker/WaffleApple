@@ -51,13 +51,14 @@ Waffle draait op macOS en Windows. Elke editie is apart gebouwd voor het eigen s
 
 ## Download
 
-Download de DMG via [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest), open hem en sleep **Waffle.app** naar de map Apps. Bij de eerste start helpt de app je de toestemming Toegankelijkheid aan te zetten (vanaf macOS 27 Apparaatbeheer en gegevenstoegang). De app werkt zichzelf bij.
+Download de DMG via [Releases](https://github.com/hobbyworker/WaffleApple/releases/latest), open hem en sleep **Waffle.app** naar de map Apps. Bij de eerste start helpt de app je de toestemming Toegankelijkheid aan te zetten (vanaf macOS 27 Apparaatbeheer en gegevenstoegang, vanaf 27.3 Opheffing systeem- en appbeveiliging). De app werkt zichzelf bij.
 
 ## Vereisten
 
 - macOS 14.0 (Sonoma) of nieuwer, Apple Silicon en Intel
 - De toestemming **Toegankelijkheid** is vereist; vanaf macOS 27 heet dezelfde toestemming
-  **Apparaatbeheer en gegevenstoegang**. macOS staat alleen apps met die toestemming toe om vensters
+  **Apparaatbeheer en gegevenstoegang** en vanaf 27.3
+  **Opheffing systeem- en appbeveiliging**. macOS staat alleen apps met die toestemming toe om vensters
   van andere apps te verplaatsen en het formaat ervan te wijzigen. De app leest en wijzigt alleen de
   positie en grootte van vensters
 

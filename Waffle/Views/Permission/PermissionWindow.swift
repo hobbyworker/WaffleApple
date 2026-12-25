@@ -32,6 +32,9 @@ final class PermissionWindow: PermissionWindowPresenter {
             window.styleMask = [.titled, .closable]
             window.isReleasedWhenClosed = false
             window.appearance = interface.appearance.nsAppearance
+            // The window is empty until its content is laid out; centred before that, it grows
+            // off-centre.
+            window.setContentSize(hosting.view.fittingSize)
             window.center()
             self.window = window
         }
@@ -61,9 +64,8 @@ struct AccessibilityPermissionView: View {
                 .font(.system(size: 34))
                 .foregroundStyle(.tint)
                 .accessibilityHidden(true)
-            // The permission's name is long on macOS 27 ("Device Control and Data
-            // Access"), so the title must be allowed to wrap — without this it
-            // truncates mid-word on every first launch.
+            // The permission's name is long from macOS 27 on, so the title must be allowed
+            // to wrap — without this it truncates mid-word on every first launch.
             Text("\(AccessibilityPermission.name) Permission Required")
                 .font(.title3.weight(.semibold))
                 .multilineTextAlignment(.center)
@@ -73,7 +75,7 @@ struct AccessibilityPermissionView: View {
                 .fixedSize(horizontal: false, vertical: true)
             // The pane itself is not named — the button opens it directly, so the text
             // only says what to do there.
-            Text("Click Open Privacy Settings and turn on \(appName) in the list that opens. You can use it the moment you do — no need to relaunch.")
+            Text(verbatim: AccessibilityPermission.howToAllow(appName: appName))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
