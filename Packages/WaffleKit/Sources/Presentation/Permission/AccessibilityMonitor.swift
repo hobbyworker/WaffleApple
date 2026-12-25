@@ -62,9 +62,9 @@ public final class AccessibilityMonitor {
         updatePolling()
     }
 
-    /// Opens System Settings at the pane. The app is listed there without the
-    /// system prompt, so none is shown — a prompt stacked over the Settings window
-    /// has **Deny** as its default button.
+    /// Opens System Settings at the pane, without the system prompt — a prompt stacked
+    /// over the Settings window has **Deny** as its default button. The list needs none:
+    /// before macOS 27.3 the app is already in it, and from 27.3 it is added there with +.
     public func requestAccess() {
         access.openSystemSettings()
     }

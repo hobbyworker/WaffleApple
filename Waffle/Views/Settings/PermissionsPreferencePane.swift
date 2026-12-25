@@ -25,6 +25,9 @@ struct PermissionsPreferencePane: View {
                         Spacer()
                         Button("Open Privacy Settings") { accessibility.requestAccess() }
                     }
+                    Text(verbatim: AccessibilityPermission.howToAllow(appName: appName))
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             } header: {
                 // Already localized — the name comes from the running macOS, not a key.

@@ -119,8 +119,9 @@ struct MarkdownView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(12)
                 .background(
+                    // Not a background color: from macOS 27 those are all the window's own.
                     RoundedRectangle(cornerRadius: 6)
-                        .fill(Color(nsColor: .textBackgroundColor).opacity(0.35))
+                        .fill(Color(nsColor: .quaternarySystemFill))
                 )
         case .rule:
             Divider()

@@ -12,7 +12,7 @@ import SwiftUI
 /// What macOS calls this permission, in the words of the Mac it is running on.
 enum AccessibilityPermission {
     /// macOS 27 renamed the permission in the interface, and macOS 27.3 renamed it again:
-    /// "Accessibility" until 26, "Device Control and Data Access" from 27.0 to 27.2,
+    /// "Accessibility" until 26, "Device Control and Data Access" from 27.0,
     /// "System & App Protection Override" from 27.3. Nothing under the surface moved —
     /// `AXIsProcessTrusted()` and the TCC service are unchanged — so this is only about
     /// showing people the words their own Mac shows them. When the deployment floor passes
@@ -27,7 +27,7 @@ enum AccessibilityPermission {
         }
     }
 
-    /// How to allow it in the list the button opens. Until macOS 27.2 the app is already in the
+    /// How to allow it in the list the button opens. Before macOS 27.3 the app is already in the
     /// list with a switch to turn on; from 27.3 there is no switch, and the app is added with +.
     static func howToAllow(appName: String) -> String {
         if #available(macOS 27.3, *) {
