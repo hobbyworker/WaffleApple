@@ -68,7 +68,7 @@ struct WaffleApp: App {
                            appInfo: services.appInfo, extraPanes: services.extraPanes,
                            paneRequest: services.settingsWindow.paneRequest)
                 .preferredColorScheme(scheme)
-                .background(SettingsWindowReader(opener: services.settingsWindow))
+                .background(SettingsWindowReader(opener: services.settingsWindow, appName: services.appInfo.name))
         }
         .commands {
             // 앱 메뉴의 **(앱 이름)에 관하여**를 설정 ▸ 정보로 보낸다. macOS 기본 항목은

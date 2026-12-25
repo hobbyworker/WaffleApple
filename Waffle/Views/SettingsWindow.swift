@@ -60,15 +60,18 @@ final class SettingsPaneRequest {
 /// Hands Settings' window to the opener, which brings it forward when it opens.
 struct SettingsWindowReader: NSViewRepresentable {
     let opener: SettingsWindowOpener
+    let appName: String
 
-    func makeNSView(context: Context) -> NSView { ReportingView(opener: opener) }
-    func updateNSView(_ nsView: NSView, context: Context) {}
+    func makeNSView(context: Context) -> NSView { ReportingView(opener: opener, appName: appName) }
+    func updateNSView(_ nsView: NSView, context: Context) { (nsView as? ReportingView)?.nameWindow() }
 
     private final class ReportingView: NSView {
         private let opener: SettingsWindowOpener
+        private let appName: String
 
-        init(opener: SettingsWindowOpener) {
+        init(opener: SettingsWindowOpener, appName: String) {
             self.opener = opener
+            self.appName = appName
             super.init(frame: .zero)
         }
 
@@ -78,6 +81,19 @@ struct SettingsWindowReader: NSViewRepresentable {
         override func viewDidMoveToWindow() {
             super.viewDidMoveToWindow()
             opener.window = window
+            nameWindow()
+        }
+
+        /// Names the window in the app's language on macOS 14, where SwiftUI has no translation for the title and
+        /// writes "<app> Settings" in English — on the next pass, after SwiftUI has.
+        func nameWindow() {
+            if #unavailable(macOS 15) {
+                Task { @MainActor [weak self] in
+                    guard let self, let window else { return }
+                    let title = String(localized: "\(appName) Settings")
+                    if window.title != title { window.title = title }
+                }
+            }
         }
     }
 }

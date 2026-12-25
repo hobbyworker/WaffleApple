@@ -32,6 +32,9 @@ struct PreferenceView: View {
     /// About item can pick the About pane before calling `openSettings()`.
     @AppStorage(PreferenceTab.storageKey) private var settingsPane: String?
 
+    /// The sheet shown over the window, asked for by a pane.
+    @State private var sheet: SettingsSheet?
+
     /// Panes that live outside this repository, listed after the built-in ones.
     private var outsidePanes: [ExtraPane] {
         extraPanes.panes(appName: appInfo.name, sharedHomePage: appInfo.sharedHomePage)
@@ -60,6 +63,21 @@ struct PreferenceView: View {
             guard let pane else { return }
             settingsPane = pane
             paneRequest.pane = nil
+        }
+        .sheet(item: $sheet) { content(of: $0) }
+    }
+
+    @ViewBuilder
+    private func content(of sheet: SettingsSheet) -> some View {
+        switch sheet {
+        case .resetConfirmation(let hold):
+            ResetConfirmationSheet(appName: appInfo.name, hold: hold)
+        case .layout(let editor, let onSave):
+            LayoutShortcutEditor(editor: editor, onSave: onSave)
+        case .place(let editor):
+            CornerPaletteItemEditor(editor: editor)
+        case .licenses:
+            LicensesSheet(appName: appInfo.name)
         }
     }
 
@@ -92,9 +110,9 @@ struct PreferenceView: View {
             case .margins:
                 MarginsPreferencePane(settings: grid)
             case .shortcuts:
-                ShortcutsPreferencePane(store: layouts, settings: grid)
+                ShortcutsPreferencePane(store: layouts, settings: grid, sheet: $sheet)
             case .cornerPalette:
-                CornerPalettePreferencePane(settings: corner)
+                CornerPalettePreferencePane(settings: corner, sheet: $sheet)
             case .permissions:
                 PermissionsPreferencePane(accessibility: accessibility, appName: appInfo.name)
             case .ui:
@@ -102,7 +120,7 @@ struct PreferenceView: View {
             case .developer:
                 DeveloperPreferencePane(log: developerLog, logWindow: logWindow)
             case .about:
-                AboutPreferencePane(extraFeature: extraFeature, appInfo: appInfo)
+                AboutPreferencePane(extraFeature: extraFeature, appInfo: appInfo, sheet: $sheet)
             }
         } else if let pane = outsidePanes.first(where: { $0.id == selection.wrappedValue }) {
             pane.content()
@@ -112,7 +130,33 @@ struct PreferenceView: View {
     }
 
     private var general: some View {
-        GeneralPreferencePane(extraFeature: extraFeature, settings: settings, layouts: layouts, appName: appInfo.name)
+        GeneralPreferencePane(extraFeature: extraFeature, settings: settings, layouts: layouts, appName: appInfo.name,
+                              sheet: $sheet)
+    }
+}
+
+/// The sheets the Settings window shows. They hang on the window's root, never on a pane: on macOS 14 a sheet on a
+/// pane that wasn't the first one drawn doesn't open.
+enum SettingsSheet: Identifiable {
+    /// The whole-settings reset, held to confirm. The hold is made when the sheet comes up.
+    case resetConfirmation(hold: () -> ResetHold)
+    /// A layout shortcut, new or changed — with what to do with the saved one's id.
+    case layout(LayoutEditor, onSave: (UUID) -> Void)
+    /// A place of the corner palette, new or changed.
+    case place(PlaceEditor)
+    case licenses
+
+    enum ID: Hashable {
+        case resetConfirmation, editor(ObjectIdentifier), licenses
+    }
+
+    var id: ID {
+        switch self {
+        case .resetConfirmation: .resetConfirmation
+        case .layout(let editor, _): .editor(ObjectIdentifier(editor))
+        case .place(let editor): .editor(ObjectIdentifier(editor))
+        case .licenses: .licenses
+        }
     }
 }
 
@@ -224,12 +268,13 @@ private struct GeneralPreferencePane: View {
     /// Where the panel's shortcut is recorded to.
     let layouts: LayoutShortcutStore
     let appName: String
+    @Binding var sheet: SettingsSheet?
 
     var body: some View {
         VStack(spacing: 0) {
             settingsForm
             Divider()
-            SettingsManagementSection(settings: settings, appName: appName)
+            SettingsManagementSection(settings: settings, appName: appName, sheet: $sheet)
         }
     }
 
@@ -348,8 +393,8 @@ private struct UIPreferencePane: View {
 private struct AboutPreferencePane: View {
     let extraFeature: (any ExtraFeature)?
     let appInfo: AppInfo
+    @Binding var sheet: SettingsSheet?
 
-    @State private var showsLicenses = false
     @Environment(\.openURL) private var openURL
 
     private var versionLine: String {
@@ -380,7 +425,7 @@ private struct AboutPreferencePane: View {
                 }
 
                 Button {
-                    showsLicenses = true
+                    sheet = .licenses
                 } label: {
                     Text("Open Source Licenses").frame(maxWidth: .infinity)
                 }
@@ -404,7 +449,6 @@ private struct AboutPreferencePane: View {
             .padding(.bottom, 18)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .sheet(isPresented: $showsLicenses) { LicensesSheet(appName: appInfo.name) }
     }
 }
 

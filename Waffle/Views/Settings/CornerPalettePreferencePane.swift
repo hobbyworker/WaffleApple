@@ -14,8 +14,8 @@ import UniformTypeIdentifiers
 
 struct CornerPalettePreferencePane: View {
     @Bindable var settings: CornerPaletteSettingsViewModel
+    @Binding var sheet: SettingsSheet?
     @State private var spot = PaletteSpot.topLeft
-    @State private var editing: PlaceEditor?
     /// The place being dragged to a new position, while it is.
     @State private var dragging: PalettePlace?
 
@@ -74,9 +74,6 @@ struct CornerPalettePreferencePane: View {
             .padding(20)
             .disabled(!settings.isEnabled)
         }
-        .sheet(item: $editing) { editor in
-            CornerPaletteItemEditor(editor: editor)
-        }
     }
 
     /// One place: click to change it, drag to move it, its × to delete it. While it is being
@@ -114,7 +111,7 @@ struct CornerPalettePreferencePane: View {
         return CornerAddTile(isEnabled: canAdd)
             .onTapGesture {
                 guard canAdd else { return }
-                editing = settings.newPlaceEditor(at: spot)
+                sheet = .place(settings.newPlaceEditor(at: spot))
             }
             .onDrop(of: [.data], delegate: CornerPlaceDrop(target: nil, spot: spot, settings: settings,
                                                            dragging: $dragging))
@@ -132,7 +129,7 @@ struct CornerPalettePreferencePane: View {
     }
 
     private func edit(_ id: UUID) {
-        editing = settings.placeEditor(for: id, at: spot)
+        sheet = settings.placeEditor(for: id, at: spot).map { .place($0) }
     }
 
     private func delete(_ id: UUID) {
@@ -433,7 +430,7 @@ private struct CornerPlaceDrop: DropDelegate {
 /// New / edit sheet — the layout shortcut editor without the name and the keys: a grid
 /// and an area on it. What can be saved, and where it goes, are `PlaceEditor`'s; this draws it
 /// and passes the input on. Cancel leaves the list as it was.
-private struct CornerPaletteItemEditor: View {
+struct CornerPaletteItemEditor: View {
     @Environment(\.dismiss) private var dismiss
     @Bindable var editor: PlaceEditor
 

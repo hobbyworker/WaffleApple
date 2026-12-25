@@ -51,9 +51,9 @@ extension KeyboardShortcuts.ConflictPolicy {
 struct ShortcutsPreferencePane: View {
     let store: LayoutShortcutStore
     @Bindable var settings: GridSettingsViewModel
+    @Binding var sheet: SettingsSheet?
 
     @State private var selection: UUID?
-    @State private var editing: LayoutEditor?
     /// While the list has no selection it also has no focus, and the first click on a
     /// row's switch only wakes the list up. Giving it focus up front makes that first
     /// click count.
@@ -90,7 +90,7 @@ struct ShortcutsPreferencePane: View {
 
             HStack(spacing: 8) {
                 Button("New…") {
-                    editing = store.newLayoutEditor()
+                    show(store.newLayoutEditor())
                 }
                 Button("Edit…") { if let selection { edit(selection) } }
                     .disabled(selection == nil)
@@ -118,13 +118,14 @@ struct ShortcutsPreferencePane: View {
             .scrollDisabled(true)
             .frame(height: 120)
         }
-        .sheet(item: $editing) { editor in
-            LayoutShortcutEditor(editor: editor) { saved in selection = saved }
-        }
     }
 
     private func edit(_ id: UUID) {
-        editing = store.editor(for: id)
+        show(store.editor(for: id))
+    }
+
+    private func show(_ editor: LayoutEditor?) {
+        sheet = editor.map { .layout($0) { saved in selection = saved } }
     }
 }
 
@@ -171,7 +172,7 @@ private struct LayoutShortcutRow: View {
 
 /// The sheet that makes or changes a layout. What it holds, whether it can be saved and where the
 /// recorded keys go are `LayoutEditor`'s; this draws it and passes the input on.
-private struct LayoutShortcutEditor: View {
+struct LayoutShortcutEditor: View {
     @Environment(\.dismiss) private var dismiss
 
     @Bindable var editor: LayoutEditor

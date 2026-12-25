@@ -15,8 +15,8 @@ import UniformTypeIdentifiers
 struct SettingsManagementSection: View {
     let settings: AppSettingsViewModel
     let appName: String
+    @Binding var sheet: SettingsSheet?
 
-    @State private var showsResetConfirmation = false
     @State private var failure: Failure?
 
     var body: some View {
@@ -28,26 +28,14 @@ struct SettingsManagementSection: View {
                 Button("Export Settings…") { exportSettings() }
                 Button("Import Settings…") { importSettings() }
                 Spacer()
-                Button("Reset All Settings…") { showsResetConfirmation = true }
+                // A sheet rather than `.alert` — `ResetConfirmationSheet` says why.
+                Button("Reset All Settings…") { confirmReset() }
                     .foregroundStyle(.red)
             }
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        // A sheet rather than `.alert` — `ResetConfirmationSheet` says why.
-        .sheet(isPresented: $showsResetConfirmation) {
-            ResetConfirmationSheet(appName: appName) {
-                settings.resetHold {
-                    // Close first, reset second: the sheet coming away is the only
-                    // immediate answer the hold gets, and none is left up at relaunch.
-                    showsResetConfirmation = false
-                    Task {
-                        if await !settings.resetAllSettings() { failure = .notRelaunched }
-                    }
-                }
-            }
-        }
         .alert(Text(failure?.title(appName: appName) ?? ""), isPresented: isShowingFailure, presenting: failure) { _ in
         } message: { failure in
             Text(failure.message(appName: appName))
@@ -61,6 +49,19 @@ struct SettingsManagementSection: View {
 
     private var isShowingFailure: Binding<Bool> {
         Binding(get: { failure != nil }, set: { if !$0 { failure = nil } })
+    }
+
+    private func confirmReset() {
+        sheet = .resetConfirmation {
+            settings.resetHold {
+                // Close first, reset second: the sheet coming away is the only
+                // immediate answer the hold gets, and none is left up at relaunch.
+                sheet = nil
+                Task {
+                    if await !settings.resetAllSettings() { failure = .notRelaunched }
+                }
+            }
+        }
     }
 
     private func exportSettings() {
@@ -155,7 +156,7 @@ enum RelaunchFailureWords {
 /// A sheet rather than `.alert`, and that is why it is a view of its own: alert
 /// actions are drawn as NSAlert buttons, which report a finished click and nothing
 /// else — no press to start on, no release to cancel on.
-private struct ResetConfirmationSheet: View {
+struct ResetConfirmationSheet: View {
     let appName: String
 
     @Environment(\.dismiss) private var dismiss
@@ -163,8 +164,6 @@ private struct ResetConfirmationSheet: View {
     @State private var hold: ResetHold
     /// Whether the button is being held.
     @State private var isHolding = false
-    /// The button's measured size: how the drag tells "still on it" from "dragged off".
-    @State private var buttonSize: CGSize = .zero
 
     init(appName: String, hold: () -> ResetHold) {
         self.appName = appName
@@ -223,46 +222,51 @@ private struct ResetConfirmationSheet: View {
             }
             .frame(width: Self.labelWidth)
         }
-        // Named Reset whatever it shows; the count is its value, so it is read as it falls.
-        .accessibilityLabel(Text("Reset"))
-        .accessibilityValue(hold.remaining.map { Text($0, format: .number) } ?? Text(verbatim: ""))
-        .accessibilityHint(Text("Hold Reset until the countdown ends."))
         .buttonStyle(.borderedProminent)
         .tint(.red)
-        .background(
-            GeometryReader { proxy in
-                Color.clear
-                    .onAppear { buttonSize = proxy.size }
-                    .onChange(of: proxy.size) { _, size in buttonSize = size }
-            }
-        )
-        // The press STARTS here, not in the drag gesture: `DragGesture(minimumDistance: 0)`
-        // reports nothing until the mouse moves, so a still press would never count.
-        // `minimumDuration: .infinity` means `perform` never runs — the pressing
-        // callback is the point.
-        .onLongPressGesture(minimumDuration: .infinity, maximumDistance: .infinity) {
-        } onPressingChanged: { pressing in
-            isHolding = pressing
-        }
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 0)
-                // Dragging off cancels, the way an ordinary button lets go of its
-                // press. `onPressingChanged` doesn't report that. Coming back doesn't
-                // resume.
-                .onChanged { value in
-                    guard isHolding,
-                          !CGRect(origin: .zero, size: buttonSize).contains(value.location)
-                    else { return }
-                    isHolding = false
-                }
-                // Also taken here: this one arrives even when the mouse comes up
-                // outside the button.
-                .onEnded { _ in isHolding = false }
-        )
+        // The button's own pressed look, drawn here: the press never reaches it (`pressArea`).
+        .colorMultiply(Color(white: isHolding ? 0.93 : 1))
+        .overlay { pressArea }
+        // Named Reset whatever it shows; the count is its value, so it is read as it falls.
         // Pointer-only on purpose: SwiftUI buttons never join the focus ring in
         // Settings, so one button that answered the keyboard would invite a keyboard
         // user in and strand them.
         .accessibilityLabel(Text("Reset"))
+        .accessibilityValue(hold.remaining.map { Text($0, format: .number) } ?? Text(verbatim: ""))
         .accessibilityHint(Text("Hold Reset until the countdown ends."))
+    }
+
+    /// Takes the press in the button's place, lying over it. On macOS 14 the button is an AppKit
+    /// control whose own tracking keeps every mouse event until the release: a gesture on the button
+    /// never saw the press.
+    private var pressArea: some View {
+        GeometryReader { proxy in
+            Color.clear
+                .contentShape(Rectangle())
+                // The press STARTS here, not in the drag gesture: `DragGesture(minimumDistance: 0)`
+                // reports nothing until the mouse moves, so a still press would never count.
+                // `minimumDuration: .infinity` means `perform` never runs — the pressing
+                // callback is the point.
+                .onLongPressGesture(minimumDuration: .infinity, maximumDistance: .infinity) {
+                } onPressingChanged: { pressing in
+                    isHolding = pressing
+                }
+                .simultaneousGesture(
+                    DragGesture(minimumDistance: 0)
+                        // Dragging off cancels, the way an ordinary button lets go of its
+                        // press. `onPressingChanged` doesn't report that. Coming back doesn't
+                        // resume.
+                        .onChanged { value in
+                            guard isHolding,
+                                  !CGRect(origin: .zero, size: proxy.size).contains(value.location)
+                            else { return }
+                            isHolding = false
+                        }
+                        // Also taken here: this one arrives even when the mouse comes up
+                        // outside the button.
+                        .onEnded { _ in isHolding = false }
+                )
+        }
+        .accessibilityHidden(true)
     }
 }
